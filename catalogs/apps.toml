@@ -1,0 +1,214 @@
+# Programs with their own web page. They use the models installed from the other catalogs.
+#
+# Each needs a source (pinned to a commit and checked by SHA-256), a Python version, and
+# how to start it. {app} is its source folder, {outputs} Creations/Images.
+# Exact package versions are in locks/<name>-<system>-<graphics>.txt.
+
+[apps.comfyui]
+title = "ComfyUI"
+licence = "GPL-3.0"
+folder = "ImageGen"
+port = 8210
+python = "3.12"
+ready = "/"
+requirements = "requirements.txt"
+also = ["gguf>=0.13.0", "sentencepiece", "protobuf"]
+start = "main.py --port {port} --listen {host} --output-directory {outputs}/comfyui --user-directory {data} --extra-model-paths-config {app}/../models.yaml"
+cpu = "--cpu"
+output_folders = ["comfyui"]
+
+[[apps.comfyui.source]]
+url = "https://github.com/Comfy-Org/ComfyUI/archive/a277b5bf213e8a44fa34817b7770b54f86ef4cea.zip"
+sha256 = "618bda67bfefcc3920973055f75fe2ec392d3abf1aaaa972532999047cc764f8"
+into = ""
+
+# Lets it load the .gguf model files.
+[[apps.comfyui.source]]
+url = "https://github.com/city96/ComfyUI-GGUF/archive/6ea2651e7df66d7585f6ffee804b20e92fb38b8a.zip"
+sha256 = "aad273a0b774684285b4496f6edff7e2293bd29d71ef89926d6861bfdf4947ac"
+into = "custom_nodes/ComfyUI-GGUF"
+
+[apps.a1111]
+title = "Automatic1111"
+licence = "AGPL-3.0"
+folder = "ImageGen"
+port = 8220
+python = "3.10"
+ready = "/sdapi/v1/sd-models"
+# An old program: it needs old packages, and the ones below override or add to its own list.
+requirements = "requirements_versions.txt"
+skip = ["torch", "setuptools", "httpx", "httpcore"]
+also = ["torch==2.1.2", "torchvision==0.16.2", "setuptools==69.5.1", "httpx==0.24.1", "httpcore<0.18", "pydantic<2", "huggingface-hub<0.26", "clip @ https://github.com/openai/CLIP/archive/d50d76daa670286dd6cacf3bcd80b5e4823fc8e1.zip"]
+torch = "cu121"   # the newest CUDA build for this PyTorch
+start = "launch.py --skip-prepare-environment --port {port} {listen} --api --data-dir {data} --models-dir {kept} --clip-models-path {kept}/clip --ckpt-dir {models}/checkpoints --lora-dir {models}/loras --vae-dir {models}/vae --no-download-sd-model"
+cpu = "--use-cpu all --no-half --precision full --skip-torch-cuda-test"
+output_folders = ["a1111"]
+# Where pictures go. Anything you change in its own settings page is left alone.
+settings = { outdir_samples = "{outputs}/a1111", outdir_grids = "{outputs}/a1111/grids", outdir_save = "{outputs}/a1111/saved", outdir_init_images = "{outputs}/a1111/init", outdir_txt2img_samples = "{outputs}/a1111", outdir_img2img_samples = "{outputs}/a1111", outdir_extras_samples = "{outputs}/a1111", outdir_txt2img_grids = "{outputs}/a1111/grids", outdir_img2img_grids = "{outputs}/a1111/grids" }
+# Folders it downloads into that no option can move: linked into the cache.
+links = ["interrogate"]
+
+[[apps.a1111.source]]
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui/archive/82a973c04367123ae98bd9abdf80d9eda9b910e2.zip"
+sha256 = "91b7fa2157ce938595f4de8558b44f182f84f3c445bff1f52146ddba5e1095b6"
+into = ""
+
+# The original Stability-AI repository is gone; this is a maintainer's copy (w-e-w).
+[[apps.a1111.source]]
+url = "https://github.com/AUTOMATIC1111/stable-diffusion-webui-assets/archive/6f7db241d2f8ba7457bac5ca9753331f0c266917.zip"
+sha256 = "122516293322baca8e45e86cf6e37407724830643b653b3d7e823151dd1deeb8"
+into = "repositories/stable-diffusion-webui-assets"
+
+[[apps.a1111.source]]
+url = "https://github.com/w-e-w/stablediffusion/archive/cf1d67a6fd5ea1aa600c4df58e5b47da45f6bdbf.zip"
+sha256 = "1afc97bff9742892d5f70067ca73bfa13389851bc951181602a055a97d33ca8d"
+into = "repositories/stable-diffusion-stability-ai"
+
+[[apps.a1111.source]]
+url = "https://github.com/Stability-AI/generative-models/archive/45c443b316737a4ab6e40413d7794a7f5657c19f.zip"
+sha256 = "35f77156c01fd0d53a61e43832c0374306e4b3dd23ec3d345666ce592e048d44"
+into = "repositories/generative-models"
+
+[[apps.a1111.source]]
+url = "https://github.com/crowsonkb/k-diffusion/archive/ab527a9a6d347f364e3d185ba6d714e22d80cb3c.zip"
+sha256 = "af44db3eb1af04f23934baa07b23e00a6398e763c76c357d360faae13a7fe113"
+into = "repositories/k-diffusion"
+
+[[apps.a1111.source]]
+url = "https://github.com/salesforce/BLIP/archive/48211a1594f1321b00f14c9f7a5b4813144b2fb9.zip"
+sha256 = "b3c780f587bf0c639ea66c0e1520154c4b7556d111226219cf688293a1ecd945"
+into = "repositories/BLIP"
+
+[apps.invokeai]
+title = "InvokeAI"
+licence = "Apache-2.0"
+folder = "ImageGen"
+port = 8260
+python = "3.12"
+ready = "/"
+# Installed as a package, so there is no source to download.
+also = ["invokeai==6.14.4"]
+# It asks for 0.10.14, which has been withdrawn from the package index.
+override = ["mediapipe==0.10.18"]
+executable = "invokeai-web"
+start = "--root {data}"
+env = { INVOKEAI_HOST = "{host}", INVOKEAI_PORT = "{port}", INVOKEAI_MODELS_DIR = "{kept}/models", INVOKEAI_OUTPUTS_DIR = "{outputs}/invokeai", INVOKEAI_HASHING_ALGORITHM = "random" }
+cpu_env = { INVOKEAI_DEVICE = "cpu" }
+output_folders = ["invokeai"]
+# Models you already have are added to it when it starts, where they are (nothing is copied).
+share_models = ["checkpoints"]
+# Set from "workbench ram" or the menu.
+ram_env = "INVOKEAI_MAX_CACHE_RAM_GB"
+
+[apps.fooocus]
+title = "Fooocus (needs the sdxl model)"
+licence = "GPL-3.0"
+folder = "ImageGen"
+port = 8240
+python = "3.10"
+ready = "/"
+needs = "sdxl"
+requirements = "requirements_versions.txt"
+skip = ["torch", "torchvision"]
+also = ["torch==2.1.0", "torchvision==0.16.0", "setuptools<70", "fastapi==0.112.4", "pydantic<2.11", "huggingface-hub<0.26"]
+torch = "cu121"
+start = "launch.py --port {port} --listen {host} --disable-in-browser --disable-analytics --disable-preset-download"
+cpu = "--always-cpu"
+output_folders = ["fooocus"]
+# It ignores a folder in its settings that does not exist yet.
+kept_folders = ["checkpoints", "loras", "embeddings", "upscale_models", "inpaint", "controlnet", "clip_vision", "safety_checker", "sam"]
+write = { "config.txt" = '''
+{
+  "path_checkpoints": ["{kept}/checkpoints", "{models}/checkpoints"],
+  "path_loras": ["{kept}/loras", "{models}/loras"],
+  "path_embeddings": "{kept}/embeddings",
+  "path_upscale_models": "{kept}/upscale_models",
+  "path_inpaint": "{kept}/inpaint",
+  "path_controlnet": "{kept}/controlnet",
+  "path_clip_vision": "{kept}/clip_vision",
+  "path_safety_checker": "{kept}/safety_checker",
+  "path_sam": "{kept}/sam",
+  "path_vae": "{models}/vae",
+  "path_outputs": "{outputs}/fooocus",
+  "default_model": "RealVisXL_V5.0_fp16.safetensors",
+  "default_refiner": "None",
+  "default_vae": "sdxl_vae-fp16-fix.safetensors",
+  "default_loras": [[true, "None", 1.0]],
+  "checkpoint_downloads": {},
+  "lora_downloads": {},
+  "embeddings_downloads": {},
+  "previous_default_models": []
+}
+''' }
+
+[[apps.fooocus.source]]
+url = "https://github.com/lllyasviel/Fooocus/archive/ae05379cc97bc4361ec8b4ec90193dab21be763f.zip"
+sha256 = "327c66172805855944f42b8c5ce662dd92c2e0b00010aaf21144149fb67e77fa"
+into = ""
+
+[apps.forge]
+title = "Forge Neo"
+licence = "AGPL-3.0"
+folder = "ImageGen"
+port = 8230
+python = "3.13"
+ready = "/sdapi/v1/sd-models"
+requirements = "requirements.txt"
+skip = ["torch"]
+also = ["torch==2.14.0", "torchvision==0.29.0", "packaging==26.3", "gradio==4.40.0", "gradio_rangeslider==0.0.8"]
+override = ["pillow==13.0.0"]
+start = "launch.py --skip-prepare-environment --port {port} {listen} --api --data-dir {data} --model-ref {kept} --ckpt-dirs {models}/checkpoints --ckpt-dirs {models}/diffusion_models --lora-dirs {models}/loras --vae-dirs {models}/vae --text-encoder-dirs {models}/text_encoders"
+cpu = "--cpu --skip-torch-cuda-test"
+output_folders = ["forge"]
+# Where pictures go. Anything you change in its own settings page is left alone.
+# VERSION_UID is Forge's own mark of the version that wrote the file; without it, a start with nobody
+# at the keyboard stops at "Press Enter to Continue". It belongs to the pinned commit.
+settings = { VERSION_UID = "PY313", outdir_samples = "{outputs}/forge", outdir_grids = "{outputs}/forge/grids", outdir_save = "{outputs}/forge/saved", outdir_init_images = "{outputs}/forge/init", outdir_videos = "{outputs}/forge/videos", outdir_txt2img_samples = "{outputs}/forge", outdir_img2img_samples = "{outputs}/forge", outdir_extras_samples = "{outputs}/forge", outdir_txt2img_grids = "{outputs}/forge/grids", outdir_img2img_grids = "{outputs}/forge/grids" }
+
+[[apps.forge.source]]
+url = "https://github.com/Haoming02/sd-webui-forge-classic/archive/6d5aa3bc0c9316a0764a4b61ea76835fb4d82fb1.zip"
+sha256 = "3db320ab74b0e04e14c66c8624aeb13f40fb7227f144a2cc776ce62741b8a361"
+into = ""
+
+# Chat and story writing. A single program: no Python environment and no source.
+# 'pick' are the folders searched for text models; you choose one each time it starts.
+[apps.koboldcpp]
+title = "KoboldCpp (chat and stories)"
+licence = "AGPL-3.0"
+folder = "TextGen"
+kind = "text"   # listed under Text in the menu
+port = 8250
+ready = "/api/v1/model"
+executable = "koboldcpp"
+pick = ["TextGen/models", "ImageGen/models/text_encoders"]
+start = "--skiplauncher --host {host} --port {port} --contextsize 8192 --model {model}"
+gpu = "--usevulkan"
+cpu = "--usecpu"
+
+[apps.koboldcpp.download.windows]
+url = "https://github.com/LostRuins/koboldcpp/releases/download/v1.125.1/koboldcpp-nocuda.exe"
+sha256 = "eb2bf8f8ef81745592c8a3d6032676871ffe708e17c6cd3e6698484b8605c5f4"
+
+[apps.koboldcpp.download.linux]
+url = "https://github.com/LostRuins/koboldcpp/releases/download/v1.125.1/koboldcpp-linux-x64-nocuda"
+sha256 = "bac6758da1a72e04175bf619d32cc09c33b1891b8dd224fd6b8afbc182801397"
+
+# Coding agents: they open in a terminal window in a folder you choose, and use a text model from text.toml.
+# 'context' is the working memory the model is started with.
+[agents.opencode]
+title = "OpenCode (coding agent)"
+licence = "MIT"
+folder = "TextGen"
+executable = "opencode"
+context = 32768
+# With --session. At 32768 OpenCode summarized a 14,000-token conversation after its answer, and that
+# request replaced what the session would have saved.
+session_context = 65536
+
+[agents.opencode.download.windows]
+url = "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-windows-x64.zip"
+sha256 = "0072544b2a8bc9c8abbd866c7989bf41e70e8ff003b077acec8edbe63e7fe430"
+
+[agents.opencode.download.linux]
+url = "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-x64.tar.gz"
+sha256 = "44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def"

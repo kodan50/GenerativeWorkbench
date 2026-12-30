@@ -1,0 +1,4 @@
+# Your own words or phrases, one per line. Lines starting with # are ignored.
+# Each is ranked in the scan; with --images the first 10 are also drawn.
+# astolfo
+# chatgpt

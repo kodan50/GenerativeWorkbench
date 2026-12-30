@@ -1,0 +1,182 @@
+# The packages and model files triggerscan needs. The workbench fetches them:
+#   workbench addon add addon.toml [--with images] [--with anime] [--with sdxl]
+# (find_triggers.bat does this for you, and asks first.)
+name = "triggerscan"
+title = "Trigger-word scanner for LoRAs"
+python = "3.12"
+packages = "requirements.lock"
+imports = ["wgpu", "numpy", "safetensors", "transformers", "PIL"]
+
+[[files]]
+repo = "Comfy-Org/stable-diffusion-v1-5-archive"
+path = "v1-5-pruned-emaonly-fp16.safetensors"
+to = "sd15/v1-5-pruned-emaonly-fp16.safetensors"
+revision = "9cfd069101959ca3828bf9c04a4419870832b74f"
+sha256 = "e9476a13728cd75d8279f6ec8bad753a66a1957ca375a1464dc63b37db6e3916"
+bytes = 2132696762
+
+[[files]]
+repo = "stable-diffusion-v1-5/stable-diffusion-v1-5"
+path = "tokenizer/vocab.json"
+to = "sd15/tokenizer/vocab.json"
+revision = "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+sha256 = "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+bytes = 1059962
+
+[[files]]
+repo = "stable-diffusion-v1-5/stable-diffusion-v1-5"
+path = "tokenizer/merges.txt"
+to = "sd15/tokenizer/merges.txt"
+revision = "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+sha256 = "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+bytes = 524619
+
+[[files]]
+repo = "stable-diffusion-v1-5/stable-diffusion-v1-5"
+path = "tokenizer/tokenizer_config.json"
+to = "sd15/tokenizer/tokenizer_config.json"
+revision = "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+sha256 = "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882"
+bytes = 806
+
+[[files]]
+repo = "stable-diffusion-v1-5/stable-diffusion-v1-5"
+path = "tokenizer/special_tokens_map.json"
+to = "sd15/tokenizer/special_tokens_map.json"
+revision = "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+sha256 = "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac"
+bytes = 472
+
+[[files]]
+repo = "artificialguybr/pixelartredmond-1-5v-pixel-art-loras-for-sd-1-5"
+path = "PixelArtRedmond15V-PixelArt-PIXARFK.safetensors"
+to = "refs/pixelart.safetensors"
+revision = "eb7c3bfe0c48e7fadd635a0cfb25c29b428c4e63"
+sha256 = "b770d01002510180cd03b5f8c8199fdb41d924c51d4980fc86298d0e4cdf7953"
+bytes = 27216848
+
+[[files]]
+repo = "artificialguybr/coloringbook-redmond-1-5v-coloring-book-lora-for-liberteredmond-sd-1-5"
+path = "ColoringBookRedmond15V-LiberteRedmond-ColoringBookAF.safetensors"
+to = "refs/coloringbook.safetensors"
+revision = "e2f72852829e6479dad966b6a8df7359f2455dd1"
+sha256 = "5b4a4201f3b34f44bffa37e1252ef9c9968d5b1c956cfd62fc106fa88eb85d59"
+bytes = 75611488
+
+[[files]]
+repo = "artificialguybr/studioghibli-redmond-1-5v-studio-ghibli-lora-for-liberteredmond-sd-1-5"
+path = "StudioGhibliRedmond-15V-LiberteRedmond-StdGBRedmAF-StudioGhibli.safetensors"
+to = "refs/ghibli.safetensors"
+revision = "e0dfae5557b756f2398615b900fc331fcf7d33ed"
+sha256 = "68d65d611a1b7c7d0dcdb2262b23f752314f4032e77ba8772da0aeda8171d574"
+bytes = 37862512
+
+[[files]]
+repo = "artificialguybr/cutecartoon-redmond-1-5v-cute-cartoon-lora-for-liberteredmond-sd-1-5"
+path = "CuteCartoon15V-LiberteRedmodModel-Cartoon-CuteCartoonAF.safetensors"
+to = "refs/cartoon.safetensors"
+revision = "346979a244e25886d2594aa63805bc56ba2a575a"
+sha256 = "fc17dbf746485c68b053a04de1e919d802dda14fc855f7b4c01d29cb62b47556"
+bytes = 75611488
+
+[[files]]
+repo = "artificialguybr/clayanimationredmond-1-5-version-clay-animation-lora-for-sd-1-5"
+path = "ClayAnimationRedmond15-ClayAnimation-Clay.safetensors"
+to = "refs/clay.safetensors"
+revision = "a9db7060bab1c0e60ece81df9bb3e8cde590dd8e"
+sha256 = "bdd7d38cf00fa7e800422372dee5ef93e09de627e712f0902efc32dcd20cfffe"
+bytes = 37862512
+
+[[files]]
+repo = "artificialguybr/3d-redmond-1-5v-3d-render-style-for-liberte-redmond-sd-1-5"
+path = "3DRedmond15V-LiberteRedmond-3DRenderStyle-3DRenderAF.safetensors"
+to = "refs/render3d.safetensors"
+revision = "205940af36529f7d3851b8253be79baf4c2882e8"
+sha256 = "7b05fa150ec9283fd4dd34a77dcd12070176e7ea0e1128dc867cf72451ad2e91"
+bytes = 108613456
+
+[[files]]
+repo = "Arczisan/ink-watercolor"
+path = "inkwatercolor.safetensors"
+to = "refs/inkwater.safetensors"
+revision = "cd8b7d93ec0b6c0aa31a640f1287837583d702d0"
+sha256 = "4c81252766b422fe8e0fab6cd91ff98818114f84aaa53fa8051f5ed75de2d2c5"
+bytes = 151113912
+
+[[files]]
+repo = "OVAWARE/plixel-minecraft"
+path = "Plixel-SD-1.5.safetensors"
+to = "refs/minecraft.safetensors"
+revision = "6112a6fa233a2929df5aa405a997be45e23e2805"
+sha256 = "223ef0c22c1d918e23a69ec20aa4a8fac9216a060b68fa3d1042f6570c884321"
+bytes = 9624952
+
+[[files]]
+repo = "brushpenbob/watercolor-3-0"
+path = "Watercolorepoch_10.safetensors"
+to = "refs/watercolor.safetensors"
+revision = "80729648b0876661f78c1a57c6478d146ce50f94"
+sha256 = "0776e995d9edcadca45503ef04da812078c28dbab046024033d3b31027227ca3"
+bytes = 37881680
+
+[[files]]
+repo = "Arczisan/ink-painting"
+path = "Joho水墨风.safetensors"
+to = "refs/inkpaint.safetensors"
+revision = "d9b8e97180ea49769006a4b62c2b8b2118c62071"
+sha256 = "2cd18fb4e6f67a56043f7e604c13b67b1cbe0fc7faab4358fb902c2e620eee62"
+bytes = 151112664
+
+[[files]]
+group = "images"
+repo = "openai/clip-vit-large-patch14"
+path = "config.json"
+to = "clip-l14/config.json"
+revision = "32bd64288804d66eefd0ccbe215aa642df71cc41"
+sha256 = "8a09b467700c58138c29d53c605b34ebc69beaadd13274a8a2af8ad2c2f4032a"
+bytes = 4519
+
+[[files]]
+group = "images"
+repo = "openai/clip-vit-large-patch14"
+path = "model.safetensors"
+to = "clip-l14/model.safetensors"
+revision = "32bd64288804d66eefd0ccbe215aa642df71cc41"
+sha256 = "a2bf730a0c7debf160f7a6b50b3aaf3703e7e88ac73de7a314903141db026dcb"
+bytes = 1710540580
+
+[[files]]
+group = "anime"
+repo = "gsdf/Counterfeit-V2.5"
+path = "Counterfeit-V2.5_fp16.safetensors"
+to = "draw/Counterfeit-V2.5_fp16.safetensors"
+revision = "93c5412baf37cbfa23a3278f7b33b0328db581fb"
+sha256 = "71e703a0fca0e284dd9868bca3ce63c64084db1f0d68835f0a31e1f4e5b7cca6"
+bytes = 2132626071
+
+[[files]]
+group = "sdxl"
+repo = "stabilityai/stable-diffusion-xl-base-1.0"
+path = "text_encoder/model.fp16.safetensors"
+to = "sdxl/text_encoder/model.fp16.safetensors"
+revision = "462165984030d82259a11f4367a4eed129e94a7b"
+sha256 = "660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd"
+bytes = 246144152
+
+[[files]]
+group = "sdxl"
+repo = "stabilityai/stable-diffusion-xl-base-1.0"
+path = "text_encoder_2/model.fp16.safetensors"
+to = "sdxl/text_encoder_2/model.fp16.safetensors"
+revision = "462165984030d82259a11f4367a4eed129e94a7b"
+sha256 = "ec310df2af79c318e24d20511b601a591ca8cd4f1fce1d8dff822a356bcdb1f4"
+bytes = 1389382176
+
+[[files]]
+group = "sdxl"
+repo = "stabilityai/stable-diffusion-xl-base-1.0"
+path = "unet/diffusion_pytorch_model.fp16.safetensors"
+to = "sdxl/unet/diffusion_pytorch_model.fp16.safetensors"
+revision = "462165984030d82259a11f4367a4eed129e94a7b"
+sha256 = "83e012a805b84c7ca28e5646747c90a243c65c8ba4f070e2d7ddc9d74661e139"
+bytes = 5135149760

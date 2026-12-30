@@ -1,0 +1,33 @@
+# Downloads, builds and generated output: never committed.
+cache/
+engines/
+models/
+outputs/
+logs/
+run/
+stable-diffusion.cpp/
+acestep.cpp/
+__pycache__/
+*.gguf
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+# Machine-specific settings and the compiled helper.
+my-models.txt
+**/modelpack/ggufpack
+
+# Installed programs, models and pictures (the new workbench).
+/Creations/
+/ImageGen/
+/TextGen/
+/Addons/
+/VideoGen/
+/settings.json
+/MusicGen/
+/trial/
+
+# Added to the bundled SmartPack on each computer.
+smartpack/par2
+smartpack/par2.exe
+smartpack/tensorpack

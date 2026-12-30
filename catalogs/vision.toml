@@ -1,0 +1,66 @@
+# Models that look at a picture and answer in text. Same layout as image.toml.
+
+[kind]
+name = "vision"
+title = "Vision (reads pictures, answers in text)"
+folder = "TextGen"
+port = 8081
+ready = "/health"    # answers when the model has loaded
+options = "--parallel 1"
+
+[program]
+name = "llama.cpp"
+executable = "llama-server"
+
+[program.windows]
+url = "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-vulkan-x64.zip"
+sha256 = "71436f810fce3195ce5f90603184cc14da31f5401c60d1624ef8c723ff74a0cd"
+
+[program.linux]
+url = "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-ubuntu-vulkan-x64.tar.gz"
+sha256 = "40233e459624654c2d05cc4e43df51c3072be4ac255e3d83e69380fe1a2708b0"
+
+[files.qwen25-vl-7b-q4]
+folder = "vision"
+repo = "ggml-org/Qwen2.5-VL-7B-Instruct-GGUF"
+path = "Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf"
+revision = "508edd0afaa66bb9e9f40587acc2184f02daf1f6"
+sha256 = "9258bf05b12686d097ff3b6b18d968ab393649780aa2b3cd67fec43d50554392"
+bytes = 4683072032
+
+[files.qwen25-vl-7b-q8]
+folder = "vision"
+repo = "ggml-org/Qwen2.5-VL-7B-Instruct-GGUF"
+path = "Qwen2.5-VL-7B-Instruct-Q8_0.gguf"
+revision = "508edd0afaa66bb9e9f40587acc2184f02daf1f6"
+sha256 = "e191b017a8406c60f59c3bd023964aa2dea83ae0ab89caa57ba3290b7379846c"
+bytes = 8098523680
+
+[files.qwen25-vl-7b-mmproj]
+folder = "vision"
+repo = "ggml-org/Qwen2.5-VL-7B-Instruct-GGUF"
+path = "mmproj-Qwen2.5-VL-7B-Instruct-f16.gguf"
+revision = "508edd0afaa66bb9e9f40587acc2184f02daf1f6"
+sha256 = "c24a7f5fcfc68286f0a217023b6738e73bea4f11787a43e8238d4bb1b8604cde"
+bytes = 1354162912
+
+# 'files' says which program option each file is given to. mmproj reads the pictures.
+# ctx-size: how much text and picture the model holds at once.
+[models."qwen2.5-vl-7b"]
+title = "Qwen2.5-VL 7B (smaller file)"
+licence = "apache-2.0"
+rank = 10
+gpu_mb = 8000
+ram_mb = 12000
+files = { model = "qwen25-vl-7b-q4", mmproj = "qwen25-vl-7b-mmproj" }
+options = "--ctx-size 8192"
+
+[models."qwen2.5-vl-7b-q8"]
+title = "Qwen2.5-VL 7B (larger file)"
+licence = "apache-2.0"
+rank = 20
+gpu_mb = 12000
+slower_gpu_mb = 8000   # measured: works, about 4 times slower
+ram_mb = 16000
+files = { model = "qwen25-vl-7b-q8", mmproj = "qwen25-vl-7b-mmproj" }
+options = "--ctx-size 8192"

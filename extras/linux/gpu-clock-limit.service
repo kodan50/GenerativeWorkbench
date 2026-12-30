@@ -1,0 +1,11 @@
+[Unit]
+Description=Cap the Radeon RX 580 core clock (it drops off the bus above 1239 MHz)
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/gpu-clock-limit
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,440 @@
+# What can be installed for video. Same layout as image.toml.
+
+[kind]
+name = "video"
+title = "Video"
+folder = "VideoGen"
+port = 8300
+ready = "/"
+# Keeps large models within the card's memory.
+options = "--offload-to-cpu --flash-attn off,diffusion=on --vae-tiling --temporal-tiling"
+
+[program]
+name = "stable-diffusion.cpp"
+executable = "sd-server"
+
+[program.windows]
+url = "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1236-da52b0f/sd-master-da52b0f-bin-win-vulkan-x64.zip"
+sha256 = "9bc3a8b4e4b062d88472936126322059b8e6182545c841d5231fffe9d4ba4984"
+
+[program.linux]   # built on Ubuntu 24.04
+url = "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1236-da52b0f/sd-master-da52b0f-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip"
+sha256 = "2d6cc9fbc1c0d55c551034befba74d8919c13129c2eff18a5bb724ee58740b53"
+
+# Linux with an NVIDIA card and nvcc: compiled on this computer from the same pinned version
+# (the ready-made Linux download above is Vulkan only). The source files below are the pinned
+# commit and its submodules; the web page is built with the pinned Node and pnpm.
+[program.cuda]
+cmake = ["-DCMAKE_BUILD_TYPE=Release", "-DSD_CUDA=ON", "-DSD_VULKAN=OFF", "-DCMAKE_CUDA_ARCHITECTURES=native",
+         "-DSD_SERVER_BUILD_FRONTEND=ON", "-DPNPM_EXECUTABLE=/bin/true"]
+
+[[program.cuda.source]]
+name = "sdcpp-da52b0f.zip"
+url = "https://github.com/leejet/stable-diffusion.cpp/archive/da52b0f2ccd6310d0466acc3add1402bdde4d3ed.zip"
+sha256 = "ec824e0d7f69ff0316b7a20a08ab6aa68a0facaa50f2f94064b58f4432d145fb"
+into = ""
+
+[[program.cuda.source]]
+name = "sdcpp-ggml-5db9ef6.zip"
+url = "https://github.com/leejet/ggml/archive/5db9ef67837ac4595b7d1470ef8070bf6c69b0f3.zip"
+sha256 = "23778137f6a47030f08661178c8898fa050ac6fd7e905236b0956a0b66520c10"
+into = "ggml"
+
+[[program.cuda.source]]
+name = "sdcpp-libwebp-0c9546f.zip"
+url = "https://github.com/webmproject/libwebp/archive/0c9546f7efc61eac7f79ae115c3f99c91c21c443.zip"
+sha256 = "ce247067f9eb6066ea4b66966a567f9bca5507edb4a1050e66c579c996a0508e"
+into = "thirdparty/libwebp"
+
+[[program.cuda.source]]
+name = "sdcpp-libwebm-5bf1226.zip"
+url = "https://github.com/webmproject/libwebm/archive/5bf12267eea773a32fcf4949de52b0add158a8d5.zip"
+sha256 = "1977273cf957d138f01501434287e18647ea1d5c0a71680891ef8588f6c164fe"
+into = "thirdparty/libwebm"
+
+[[program.cuda.source]]
+name = "sdcpp-cutlass-ad7b2f5.zip"
+url = "https://github.com/NVIDIA/cutlass/archive/ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e.zip"
+sha256 = "89a26ca817ba8a6cc6b55fc7cb4bccaa7db91fe6a4433c2a655f52b4686cdee4"
+into = "thirdparty/cutlass"
+
+[[program.cuda.source]]
+name = "sdcpp-webui-4b97f40.zip"
+url = "https://github.com/leejet/sdcpp-webui/archive/4b97f40fcd8319b31f8bf2e718615962a07a0779.zip"
+sha256 = "03a2ad41754e5ed9b55b62a588ac966f9fae7d1926ae4a7e5c584be22df4e9b0"
+into = "examples/server/frontend"
+
+[program.cuda.frontend]   # tools that turn the web page's source into the file compiled into the server
+into = "examples/server/frontend"
+node_url = "https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz"
+node_sha256 = "4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb"
+pnpm_url = "https://registry.npmjs.org/pnpm/-/pnpm-10.15.1.tgz"
+pnpm_sha256 = "8c53af02ae3ec1fb0ae75377f8d4d6217c2d7cbe6f03c16350cabf7493de6eff"
+
+
+# Files, shared between models. Each is pinned to one revision and checked by SHA-256.
+[files."wan2-1-t2v-1-3b-fp16"]
+folder = "diffusion_models"
+repo = "Comfy-Org/Wan_2.1_ComfyUI_repackaged"
+path = "split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors"
+revision = "d6258323e18f14c60d37899da97ca555f3118259"
+sha256 = "be531024cd9018cb5b48c40cfbb6a6191645b1c792eb8bf4f8c1c6e10f924dc5"
+bytes = 2838303560
+
+[files."umt5-xxl-encoder-q5-k-m"]
+folder = "text_encoders"
+repo = "city96/umt5-xxl-encoder-gguf"
+path = "umt5-xxl-encoder-Q5_K_M.gguf"
+revision = "b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7"
+sha256 = "eaea358bb438c5d211721a4feecc162000e3636e9cb96f51e216f1f44ebd12ce"
+bytes = 4145878880
+
+[files."wan-2-1-vae"]
+folder = "vae"
+repo = "Comfy-Org/Wan_2.1_ComfyUI_repackaged"
+path = "split_files/vae/wan_2.1_vae.safetensors"
+revision = "d6258323e18f14c60d37899da97ca555f3118259"
+sha256 = "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b"
+bytes = 253815318
+
+[files."wan2-2-ti2v-5b-q4-k-m"]
+folder = "diffusion_models"
+repo = "QuantStack/Wan2.2-TI2V-5B-GGUF"
+path = "Wan2.2-TI2V-5B-Q4_K_M.gguf"
+revision = "57437632ddd08bdcbd1508c866aa22e126ed51d2"
+sha256 = "95b19697b7f98e65b0a543640e9ca7b4dfec32e2a6e3731e8e10708be52655e2"
+bytes = 3433116000
+
+[files."wan2-2-vae"]
+folder = "vae"
+repo = "Comfy-Org/Wan_2.2_ComfyUI_Repackaged"
+path = "split_files/vae/wan2.2_vae.safetensors"
+revision = "5df3a4a3ed0628002308022198249dbbbd045d09"
+sha256 = "e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156"
+bytes = 1409400960
+
+[files."hunyuanvideo1-5-480p-t2v-cfg-distilled-q4-k-m"]
+folder = "diffusion_models"
+repo = "jayn7/HunyuanVideo-1.5_T2V_480p-GGUF"
+path = "480p_distilled/hunyuanvideo1.5_480p_t2v_cfg_distilled-Q4_K_M.gguf"
+revision = "6aac325460d2f2cfe49ad8fb71f5ed2e4f1c5e24"
+sha256 = "5e194c44d77111afedaa05b019c2188779da3ffce861aa8cfd7fe34219a76810"
+bytes = 5090407648
+
+[files."qwen2-5-vl-7b-instruct-q4-k-m"]
+folder = "text_encoders"
+repo = "mradermacher/Qwen2.5-VL-7B-Instruct-GGUF"
+path = "Qwen2.5-VL-7B-Instruct.Q4_K_M.gguf"
+revision = "cfa2baa09946b211c107e6e104948987a64dd2c1"
+sha256 = "0f00a930ba3108b6861ddadf74d8ebbd82e257c63eba728e62c3e8970f5eed94"
+bytes = 4683072512
+
+[files."byt5-small-glyphxl-fp16"]
+folder = "text_encoders"
+repo = "Comfy-Org/HunyuanVideo_1.5_repackaged"
+path = "split_files/text_encoders/byt5_small_glyphxl_fp16.safetensors"
+revision = "1405a2b738c29b890cf6d03fc038d8d3e92eeed7"
+sha256 = "516910bb4c9b225370290e40585d1b0e6c8cd3583690f7eec2f7fb593990fb48"
+bytes = 438643184
+
+[files."hunyuanvideo15-vae-fp16"]
+folder = "vae"
+repo = "Comfy-Org/HunyuanVideo_1.5_repackaged"
+path = "split_files/vae/hunyuanvideo15_vae_fp16.safetensors"
+revision = "1405a2b738c29b890cf6d03fc038d8d3e92eeed7"
+sha256 = "e7c3091949c27e2d55ae6d5df917b99dadfebbf308e5a50d0ade0d16c90297ae"
+bytes = 2521292758
+
+[files."ltx-2-3-22b-distilled-1-1-q4-k-m"]
+folder = "diffusion_models"
+repo = "unsloth/LTX-2.3-GGUF"
+path = "distilled-1.1/ltx-2.3-22b-distilled-1.1-Q4_K_M.gguf"
+revision = "96e8ed4925ead3db9ff4d0084f165ef6a74f28d0"
+sha256 = "5d09efdc0b8ec2054c44a05366cd7c6634ffa333b379b1f8baf018a78974b73d"
+bytes = 14194441248
+
+[files."gemma-3-12b-it-qat-ud-q4-k-xl"]
+folder = "text_encoders"
+repo = "unsloth/gemma-3-12b-it-qat-GGUF"
+path = "gemma-3-12b-it-qat-UD-Q4_K_XL.gguf"
+revision = "858acec7ec0541a46c39985c95d3b52d8f3ab183"
+sha256 = "da98f81c86916ed1c76b3eeda56b25cb7b8352b01093e2edb8028110fe2cb53b"
+bytes = 7432229248
+
+[files."ltx-2-3-22b-distilled-embeddings-connectors"]
+folder = "text_encoders"
+repo = "unsloth/LTX-2.3-GGUF"
+path = "text_encoders/ltx-2.3-22b-distilled_embeddings_connectors.safetensors"
+revision = "96e8ed4925ead3db9ff4d0084f165ef6a74f28d0"
+sha256 = "c61cbb396e2a8175d8b2da51f0fdac885a4ccd22c9f64dafa5aa2c455dc8a507"
+bytes = 2312144712
+
+[files."ltx-2-3-22b-distilled-video-vae"]
+folder = "vae"
+repo = "unsloth/LTX-2.3-GGUF"
+path = "vae/ltx-2.3-22b-distilled_video_vae.safetensors"
+revision = "96e8ed4925ead3db9ff4d0084f165ef6a74f28d0"
+sha256 = "e68d6d8f8a42942ac9b862cc315beb3bc30805a8876c7ad63ba5bf7a2b8e168a"
+bytes = 1452256522
+
+[files."ltx-2-3-22b-distilled-audio-vae"]
+folder = "vae"
+repo = "unsloth/LTX-2.3-GGUF"
+path = "vae/ltx-2.3-22b-distilled_audio_vae.safetensors"
+revision = "96e8ed4925ead3db9ff4d0084f165ef6a74f28d0"
+sha256 = "3cd6a6eb8cb28f5ecc12f1f3126952b2a3d2b0b42ad3270e63cefafafe0d9b57"
+bytes = 364853140
+
+[files."wan2-2-t2v-a14b-lownoise-q5-k-m"]
+folder = "diffusion_models"
+repo = "QuantStack/Wan2.2-T2V-A14B-GGUF"
+path = "LowNoise/Wan2.2-T2V-A14B-LowNoise-Q5_K_M.gguf"
+revision = "73eafba53a1a8f29254e4c77f92e74ea27d7cd6f"
+sha256 = "67242c61f055eb40c70fb421eb7dc1bdfde9c535f47c165fdfbf0b81b8b535dd"
+bytes = 10790416896
+
+[files."wan2-2-t2v-a14b-highnoise-q5-k-m"]
+folder = "diffusion_models"
+repo = "QuantStack/Wan2.2-T2V-A14B-GGUF"
+path = "HighNoise/Wan2.2-T2V-A14B-HighNoise-Q5_K_M.gguf"
+revision = "73eafba53a1a8f29254e4c77f92e74ea27d7cd6f"
+sha256 = "fe704eb3541b09edb9cb675d58443bebccbabba0c9f5353305a6e01d9d9a2478"
+bytes = 10790416896
+
+[files."wan2-2-i2v-a14b-lownoise-q5-k-m"]
+folder = "diffusion_models"
+repo = "QuantStack/Wan2.2-I2V-A14B-GGUF"
+path = "LowNoise/Wan2.2-I2V-A14B-LowNoise-Q5_K_M.gguf"
+revision = "6c6717459277b9cd1f72579d78a0fd62a79e57dc"
+sha256 = "c5affcba15576959fa6d63c18261275b6407c3edd5ad3d8ab1c420e96f9d05d0"
+bytes = 10792055296
+
+[files."wan2-2-i2v-a14b-highnoise-q5-k-m"]
+folder = "diffusion_models"
+repo = "QuantStack/Wan2.2-I2V-A14B-GGUF"
+path = "HighNoise/Wan2.2-I2V-A14B-HighNoise-Q5_K_M.gguf"
+revision = "6c6717459277b9cd1f72579d78a0fd62a79e57dc"
+sha256 = "163e9e5ae7ff83a4598d55242c767384be8909749dc07240d388a24838e8bac6"
+bytes = 10792055296
+
+[files."hunyuanvideo1-5-720p-t2v-q6-k"]
+folder = "diffusion_models"
+repo = "jayn7/HunyuanVideo-1.5_T2V_720p-GGUF"
+path = "720p/hunyuanvideo1.5_720p_t2v-Q6_K.gguf"
+revision = "dc7af6eabf064a3ac74576ba73c172e5c15d3b55"
+sha256 = "615b6085dc9ca79119bdff4e2c2168f783206dc509abdf17ba73ff5b32366d1c"
+bytes = 7024833760
+
+[files."ltx-2-5-22b-distilled-q4-k-m"]
+folder = "diffusion_models"
+repo = "unsloth/LTX-2.5-GGUF"
+path = "distilled/ltx-2.5-22b-distilled-Q4_K_M.gguf"
+revision = "ac3c540c6025903784336e99b2dc179385c4c3b7"
+sha256 = "ba40d53770314e69e88361661e55c6cc3b12a363646ba2ea53c8bcd459b66747"
+bytes = 13584703872
+
+[files."gemma4-12b-with-proj-ltx-2-5-bf16"]
+folder = "text_encoders"
+repo = "unsloth/LTX-2.5-GGUF"
+path = "text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors"
+revision = "ac3c540c6025903784336e99b2dc179385c4c3b7"
+sha256 = "ef7243612fdae7a75cb4d5cee9433e81380675fb6c213bd98ae74a9cd16561d1"
+bytes = 26263858182
+
+[files."ltx-2-5-video-vae-conv-bf16"]
+folder = "vae"
+repo = "unsloth/LTX-2.5-GGUF"
+path = "vae/ltx-2.5-video-vae-conv-bf16.safetensors"
+revision = "ac3c540c6025903784336e99b2dc179385c4c3b7"
+sha256 = "685b06ee3d9b2039647698fc4ea33175112462fc374e2777312c907897dfce8d"
+bytes = 1452269922
+
+[files."ltx-2-5-audio-vae-bf16"]
+folder = "vae"
+repo = "unsloth/LTX-2.5-GGUF"
+path = "vae/ltx-2.5-audio-vae-bf16.safetensors"
+revision = "ac3c540c6025903784336e99b2dc179385c4c3b7"
+sha256 = "c52733d37f6a7fb7949c3dc0fb468c6cb2169e4d836983a73babb9f0d54837a5"
+bytes = 364866540
+
+[files."wan2-2-t2v-a14b-lownoise-q8-0"]
+folder = "diffusion_models"
+repo = "QuantStack/Wan2.2-T2V-A14B-GGUF"
+path = "LowNoise/Wan2.2-T2V-A14B-LowNoise-Q8_0.gguf"
+revision = "73eafba53a1a8f29254e4c77f92e74ea27d7cd6f"
+sha256 = "71574f62260f3ba305c31085c922a2b1b6672dbfdbe07717c066688ea56966fc"
+bytes = 15404970496
+
+[files."wan2-2-t2v-a14b-highnoise-q8-0"]
+folder = "diffusion_models"
+repo = "QuantStack/Wan2.2-T2V-A14B-GGUF"
+path = "HighNoise/Wan2.2-T2V-A14B-HighNoise-Q8_0.gguf"
+revision = "73eafba53a1a8f29254e4c77f92e74ea27d7cd6f"
+sha256 = "e15fecd4ce8f7effe1c4d9ab2c51d37b071bf3dd8b7f1b73e9fc27ac28f6820a"
+bytes = 15404970496
+
+[files."umt5-xxl-encoder-q8-0"]
+folder = "text_encoders"
+repo = "city96/umt5-xxl-encoder-gguf"
+path = "umt5-xxl-encoder-Q8_0.gguf"
+revision = "b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7"
+sha256 = "2521d4de0bf9e1cc6549866463ceae85e4ec3239bc6063f7488810be39033bbc"
+bytes = 6043068256
+
+[files."wan2-2-i2v-a14b-lownoise-q8-0"]
+folder = "diffusion_models"
+repo = "QuantStack/Wan2.2-I2V-A14B-GGUF"
+path = "LowNoise/Wan2.2-I2V-A14B-LowNoise-Q8_0.gguf"
+revision = "6c6717459277b9cd1f72579d78a0fd62a79e57dc"
+sha256 = "029c7adc74de4f7804905c5e4fb9335d0862cd2fc37191df526aeac13b64425e"
+bytes = 15406608896
+
+[files."wan2-2-i2v-a14b-highnoise-q8-0"]
+folder = "diffusion_models"
+repo = "QuantStack/Wan2.2-I2V-A14B-GGUF"
+path = "HighNoise/Wan2.2-I2V-A14B-HighNoise-Q8_0.gguf"
+revision = "6c6717459277b9cd1f72579d78a0fd62a79e57dc"
+sha256 = "619a66032c28e1b27882dfccc0bf93e51edb1491e8d4e4c6f291726abe4de8aa"
+bytes = 15406608896
+
+[files."hunyuanvideo1-5-720p-t2v-q8-0"]
+folder = "diffusion_models"
+repo = "jayn7/HunyuanVideo-1.5_T2V_720p-GGUF"
+path = "720p/hunyuanvideo1.5_720p_t2v-Q8_0.gguf"
+revision = "dc7af6eabf064a3ac74576ba73c172e5c15d3b55"
+sha256 = "776c3e6b8a4cb508e29cabd4c872a7903aa0d67fcdb767a91c473ad8144e2adb"
+bytes = 8995313888
+
+[files."ltx-2-5-22b-distilled-q6-k"]
+folder = "diffusion_models"
+repo = "unsloth/LTX-2.5-GGUF"
+path = "distilled/ltx-2.5-22b-distilled-Q6_K.gguf"
+revision = "ac3c540c6025903784336e99b2dc179385c4c3b7"
+sha256 = "1b63873680c2072bd648672f52337f9ff7f915f1d2de2baa7f265616315f31bd"
+bytes = 17806270848
+
+[files."ltx-2-5-22b-distilled-q8-0"]
+folder = "diffusion_models"
+repo = "unsloth/LTX-2.5-GGUF"
+path = "distilled/ltx-2.5-22b-distilled-Q8_0.gguf"
+revision = "ac3c540c6025903784336e99b2dc179385c4c3b7"
+sha256 = "110f262ab19e1580613fd6d0cc9a58b91ddfd79b5dc603d137f4ba3b62a874ba"
+bytes = 22779666816
+
+# Models. 'files' says which program option each file is given to.
+[models."wan21-1.3b"]
+title = "Wan 2.1 1.3B (small, quick)"
+licence = "apache-2.0"
+rank = 1
+gpu_mb = 6000
+ram_mb = 12000
+files = { diffusion-model = "wan2-1-t2v-1-3b-fp16", t5xxl = "umt5-xxl-encoder-q5-k-m", vae = "wan-2-1-vae" }
+options = "--cfg-scale 6.0 --flow-shift 3.0 --steps 20 -W 480 -H 272 --video-frames 17 --fps 16"
+
+[models."wan22-5b"]
+title = "Wan 2.2 5B"
+licence = "apache-2.0"
+rank = 3
+gpu_mb = 8000
+ram_mb = 16000
+files = { diffusion-model = "wan2-2-ti2v-5b-q4-k-m", t5xxl = "umt5-xxl-encoder-q5-k-m", vae = "wan2-2-vae" }
+options = "--cfg-scale 6.0 --flow-shift 5.0 --steps 20 -W 832 -H 480 --video-frames 17 --fps 24"
+
+[models."hunyuan15"]
+title = "HunyuanVideo 1.5 480p"
+licence = "tencent-hunyuan-community"
+rank = 2
+gpu_mb = 8000
+ram_mb = 16000
+files = { diffusion-model = "hunyuanvideo1-5-480p-t2v-cfg-distilled-q4-k-m", llm = "qwen2-5-vl-7b-instruct-q4-k-m", t5xxl = "byt5-small-glyphxl-fp16", vae = "hunyuanvideo15-vae-fp16" }
+options = "--cfg-scale 1.0 --steps 20 -W 480 -H 272 --video-frames 17 --fps 24"
+
+[models."ltx23"]
+title = "LTX-2.3 22B (with sound)"
+licence = "ltx-2-community+gemma"
+rank = 4
+gpu_mb = 16000
+ram_mb = 32000
+files = { diffusion-model = "ltx-2-3-22b-distilled-1-1-q4-k-m", llm = "gemma-3-12b-it-qat-ud-q4-k-xl", embeddings-connectors = "ltx-2-3-22b-distilled-embeddings-connectors", vae = "ltx-2-3-22b-distilled-video-vae", audio-vae = "ltx-2-3-22b-distilled-audio-vae" }
+options = "--cfg-scale 1.0 --steps 8 -W 512 -H 288 --video-frames 25 --fps 24"
+
+[models."wan22-14b-t2v-q5"]
+title = "Wan 2.2 14B Q5, text to video"
+licence = "apache-2.0"
+rank = 20
+gpu_mb = 16000
+ram_mb = 32000
+files = { diffusion-model = "wan2-2-t2v-a14b-lownoise-q5-k-m", high-noise-diffusion-model = "wan2-2-t2v-a14b-highnoise-q5-k-m", t5xxl = "umt5-xxl-encoder-q5-k-m", vae = "wan-2-1-vae" }
+options = "--cfg-scale 3.5 --flow-shift 3.0 --steps 10 --high-noise-steps 8 -W 832 -H 480 --video-frames 33 --fps 16"
+
+[models."wan22-14b-i2v-q5"]
+title = "Wan 2.2 14B Q5, image to video"
+licence = "apache-2.0"
+rank = 21
+gpu_mb = 16000
+ram_mb = 32000
+files = { diffusion-model = "wan2-2-i2v-a14b-lownoise-q5-k-m", high-noise-diffusion-model = "wan2-2-i2v-a14b-highnoise-q5-k-m", t5xxl = "umt5-xxl-encoder-q5-k-m", vae = "wan-2-1-vae" }
+options = "--params-backend disk --cfg-scale 3.5 --flow-shift 3.0 --steps 10 --high-noise-steps 8 -W 832 -H 480 --video-frames 33 --fps 16"
+
+[models."hunyuan15-720p-q6"]
+title = "HunyuanVideo 1.5 720p Q6"
+licence = "tencent-hunyuan-community"
+rank = 25
+gpu_mb = 16000
+ram_mb = 32000
+files = { diffusion-model = "hunyuanvideo1-5-720p-t2v-q6-k", llm = "qwen2-5-vl-7b-instruct-q4-k-m", t5xxl = "byt5-small-glyphxl-fp16", vae = "hunyuanvideo15-vae-fp16" }
+options = "--cfg-scale 6.0 --steps 20 -W 1280 -H 720 --video-frames 33 --fps 24"
+
+[models."ltx25-q4"]
+title = "LTX-2.5 22B Q4 (with sound)"
+licence = "ltx-2.x-community"
+rank = 30
+gpu_mb = 16000
+ram_mb = 48000
+files = { diffusion-model = "ltx-2-5-22b-distilled-q4-k-m", llm = "gemma4-12b-with-proj-ltx-2-5-bf16", vae = "ltx-2-5-video-vae-conv-bf16", audio-vae = "ltx-2-5-audio-vae-bf16" }
+options = "--cfg-scale 1.0 --steps 8 -W 768 -H 448 --video-frames 49 --fps 24"
+
+[models."wan22-14b-t2v-q8"]
+title = "Wan 2.2 14B Q8, text to video"
+licence = "apache-2.0"
+rank = 40
+gpu_mb = 24000
+ram_mb = 48000
+files = { diffusion-model = "wan2-2-t2v-a14b-lownoise-q8-0", high-noise-diffusion-model = "wan2-2-t2v-a14b-highnoise-q8-0", t5xxl = "umt5-xxl-encoder-q8-0", vae = "wan-2-1-vae" }
+options = "--cfg-scale 3.5 --flow-shift 3.0 --steps 10 --high-noise-steps 8 -W 832 -H 480 --video-frames 33 --fps 16"
+
+[models."wan22-14b-i2v-q8"]
+title = "Wan 2.2 14B Q8, image to video"
+licence = "apache-2.0"
+rank = 41
+gpu_mb = 24000
+ram_mb = 48000
+files = { diffusion-model = "wan2-2-i2v-a14b-lownoise-q8-0", high-noise-diffusion-model = "wan2-2-i2v-a14b-highnoise-q8-0", t5xxl = "umt5-xxl-encoder-q8-0", vae = "wan-2-1-vae" }
+options = "--cfg-scale 3.5 --flow-shift 3.0 --steps 10 --high-noise-steps 8 -W 832 -H 480 --video-frames 33 --fps 16"
+
+[models."hunyuan15-720p-q8"]
+title = "HunyuanVideo 1.5 720p Q8"
+licence = "tencent-hunyuan-community"
+rank = 45
+gpu_mb = 24000
+ram_mb = 48000
+files = { diffusion-model = "hunyuanvideo1-5-720p-t2v-q8-0", llm = "qwen2-5-vl-7b-instruct-q4-k-m", t5xxl = "byt5-small-glyphxl-fp16", vae = "hunyuanvideo15-vae-fp16" }
+options = "--cfg-scale 6.0 --steps 20 -W 1280 -H 720 --video-frames 33 --fps 24"
+
+[models."ltx25-q6"]
+title = "LTX-2.5 22B Q6 (with sound)"
+licence = "ltx-2.x-community"
+rank = 50
+gpu_mb = 24000
+ram_mb = 64000
+files = { diffusion-model = "ltx-2-5-22b-distilled-q6-k", llm = "gemma4-12b-with-proj-ltx-2-5-bf16", vae = "ltx-2-5-video-vae-conv-bf16", audio-vae = "ltx-2-5-audio-vae-bf16" }
+options = "--cfg-scale 1.0 --steps 8 -W 768 -H 448 --video-frames 49 --fps 24"
+
+[models."ltx25-q8"]
+title = "LTX-2.5 22B Q8 (with sound)"
+licence = "ltx-2.x-community"
+rank = 60
+gpu_mb = 32000
+ram_mb = 64000
+files = { diffusion-model = "ltx-2-5-22b-distilled-q8-0", llm = "gemma4-12b-with-proj-ltx-2-5-bf16", vae = "ltx-2-5-video-vae-conv-bf16", audio-vae = "ltx-2-5-audio-vae-bf16" }
+options = "--cfg-scale 1.0 --steps 8 -W 768 -H 448 --video-frames 49 --fps 24"

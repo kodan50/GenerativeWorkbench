@@ -1,0 +1,161 @@
+# Music: ACE-Step 1.5, run by acestep.cpp, which has no ready-made download and is compiled
+# on this computer from the pinned source. All files sit in one folder, and its web page
+# offers whatever is there.
+
+[kind]
+name = "music"
+title = "Music"
+folder = "MusicGen"
+port = 8085
+ready = "/health"
+options = "--max-batch 1 --vae-chunk 256"
+# Set when an NVIDIA card is used. With NVIDIA's matrix-core Vulkan paths the songwriter writes
+# nonsense (measured 2026-12-19, RTX 3070 Ti, Windows); with them off it is correct, and faster than the CPU.
+nvidia_env = { GGML_VK_DISABLE_COOPMAT = "1", GGML_VK_DISABLE_COOPMAT2 = "1" }
+
+[program]
+name = "acestep.cpp"
+executable = "ace-server"
+cmake = ["-DCMAKE_BUILD_TYPE=Release", "-DGGML_CUDA=OFF", "-DGGML_VULKAN=ON"]
+# Used instead on Linux with an NVIDIA card and nvcc; "native" also covers older cards.
+cmake_cuda = ["-DCMAKE_BUILD_TYPE=Release", "-DGGML_CUDA=ON", "-DGGML_VULKAN=OFF", "-DCMAKE_CUDA_ARCHITECTURES=native"]
+
+[[program.source]]
+name = "acestep-973517b.zip"
+url = "https://github.com/ServeurpersoCom/acestep.cpp/archive/973517be024ff8b6bbd50e0adc9e308ab2ed71b3.zip"
+sha256 = "3e8eda3d44bc5902cb594e4af8e3ac920ca5f1a55d37015cd09f8a0841ec3133"
+into = ""
+
+[[program.source]]
+name = "acestep-ggml-ef4555b.zip"
+url = "https://github.com/ServeurpersoCom/ggml/archive/ef4555b7aede4467a5de803b103615e0a5f30dd8.zip"
+sha256 = "274b4bf73c527bc0e91c9da2b9e2204ca32383a9c55219321456cdf90d1dd392"
+into = "ggml"
+
+[files."vae"]
+folder = ""
+repo = "Serveurperso/ACE-Step-1.5-GGUF"
+path = "vae-BF16.gguf"
+revision = "666ac70204440867d8c01ba4b119cc79c95b370a"
+sha256 = "0599862ac5d15cd308e1d2e368373aea6c02e25ebd1737ad4a4562a0901b0ef8"
+bytes = 337420928
+
+[files."text-q8"]
+folder = ""
+repo = "Serveurperso/ACE-Step-1.5-GGUF"
+path = "Qwen3-Embedding-0.6B-Q8_0.gguf"
+revision = "666ac70204440867d8c01ba4b119cc79c95b370a"
+sha256 = "972f23255e46adfe744a0eb9a0039f3c63988f65753b0968d776e8b27168c321"
+bytes = 784144960
+
+[files."text-bf16"]
+folder = ""
+repo = "Serveurperso/ACE-Step-1.5-GGUF"
+path = "Qwen3-Embedding-0.6B-BF16.gguf"
+revision = "666ac70204440867d8c01ba4b119cc79c95b370a"
+sha256 = "6f57900773fbd447b2943bc8126e2dc68ed009151ba89a47c14d1be05d4c73df"
+bytes = 1196890592
+
+[files."lm-1.7b"]
+folder = ""
+repo = "Serveurperso/ACE-Step-1.5-GGUF"
+path = "acestep-5Hz-lm-1.7B-Q8_0.gguf"
+revision = "666ac70204440867d8c01ba4b119cc79c95b370a"
+sha256 = "726f99a82f050b32ebc5c5e36acaa9d7acd06bfe5e579a62b00e0d0d6d0b7ec6"
+bytes = 1975837568
+
+[files."lm-4b-q8"]
+folder = ""
+repo = "Serveurperso/ACE-Step-1.5-GGUF"
+path = "acestep-5Hz-lm-4B-Q8_0.gguf"
+revision = "666ac70204440867d8c01ba4b119cc79c95b370a"
+sha256 = "972f91147a167f0c041f1b158d67985a82c0f6a852e68cdf70e46030cf08b1bc"
+bytes = 4457323648
+
+[files."lm-4b-bf16"]
+folder = ""
+repo = "Serveurperso/ACE-Step-1.5-GGUF"
+path = "acestep-5Hz-lm-4B-BF16.gguf"
+revision = "666ac70204440867d8c01ba4b119cc79c95b370a"
+sha256 = "9fca9915919a1108da33d8d98fbe6c1a07bfee101d27098416650dcbde037b72"
+bytes = 8384454592
+
+[files."turbo"]
+folder = ""
+repo = "Serveurperso/ACE-Step-1.5-GGUF"
+path = "acestep-v15-turbo-Q8_0.gguf"
+revision = "666ac70204440867d8c01ba4b119cc79c95b370a"
+sha256 = "288f708a61cfc241013a98a62f98ba331f83fe34d0d3559acdd9b0f6a2f7cd6b"
+bytes = 2549528000
+
+[files."xl-turbo-q8"]
+folder = ""
+repo = "Serveurperso/ACE-Step-1.5-GGUF"
+path = "acestep-v15-xl-turbo-Q8_0.gguf"
+revision = "666ac70204440867d8c01ba4b119cc79c95b370a"
+sha256 = "4f1044fb646374fb5730e10f64325766883eb2fc02a643c1b403f2d61f39dc19"
+bytes = 5305828736
+
+[files."xl-turbo-bf16"]
+folder = ""
+repo = "Serveurperso/ACE-Step-1.5-GGUF"
+path = "acestep-v15-xl-turbo-BF16.gguf"
+revision = "666ac70204440867d8c01ba4b119cc79c95b370a"
+sha256 = "10d445a71653a8fef9a16a8457d9fb66da432ac500b357cce028f36c489c1b63"
+bytes = 9978530816
+
+[files."xl-sft-q8"]
+folder = ""
+repo = "Serveurperso/ACE-Step-1.5-GGUF"
+path = "acestep-v15-xl-sft-Q8_0.gguf"
+revision = "666ac70204440867d8c01ba4b119cc79c95b370a"
+sha256 = "d7b06fadab214375ef5ebcfa44bf4a10489ea364b119f5b9ecbcd870408bdab9"
+bytes = 5305828704
+
+[files."xl-sft-bf16"]
+folder = ""
+repo = "Serveurperso/ACE-Step-1.5-GGUF"
+path = "acestep-v15-xl-sft-BF16.gguf"
+revision = "666ac70204440867d8c01ba4b119cc79c95b370a"
+sha256 = "c998effb0c3b447202c49242fd9ebf55ea7afccf766d4b4dd4ecedaed92bcbbb"
+bytes = 9978530784
+
+[models."ace-step-small"]
+title = "ACE-Step 1.5 (small)"
+licence = "MIT"
+rank = 5
+gpu_mb = 4000
+ram_mb = 8000
+files = { "vae" = "vae", "text-q8" = "text-q8", "lm-1.7b" = "lm-1.7b", "turbo" = "turbo" }
+options = ""
+
+[models."ace-step"]
+title = "ACE-Step 1.5 XL"
+licence = "MIT"
+rank = 10
+gpu_mb = 8000
+ram_mb = 16000
+files = { "vae" = "vae", "text-q8" = "text-q8", "lm-4b-q8" = "lm-4b-q8", "turbo" = "turbo", "xl-turbo-q8" = "xl-turbo-q8" }
+options = ""
+
+[models."ace-step-large"]
+title = "ACE-Step 1.5 XL (larger files)"
+licence = "MIT"
+rank = 20
+gpu_mb = 16000
+slower_gpu_mb = 8000   # measured: every part works, with shared graphics memory
+needs_shared = true
+ram_mb = 24000
+files = { "vae" = "vae", "text-q8" = "text-q8", "lm-4b-q8" = "lm-4b-q8", "turbo" = "turbo", "xl-turbo-bf16" = "xl-turbo-bf16", "xl-sft-q8" = "xl-sft-q8" }
+options = ""
+
+[models."ace-step-max"]
+title = "ACE-Step 1.5 XL (full precision)"
+licence = "MIT"
+rank = 30
+gpu_mb = 24000
+slower_gpu_mb = 8000   # measured: every part works, with shared graphics memory
+needs_shared = true
+ram_mb = 32000
+files = { "vae" = "vae", "text-q8" = "text-q8", "text-bf16" = "text-bf16", "lm-4b-bf16" = "lm-4b-bf16", "turbo" = "turbo", "xl-turbo-bf16" = "xl-turbo-bf16", "xl-sft-bf16" = "xl-sft-bf16" }
+options = ""

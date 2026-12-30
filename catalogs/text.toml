@@ -1,0 +1,1329 @@
+# Models you chat with, in text only. Same layout as image.toml; the picks and why are in Texthandoff.md.
+# 'group' is the heading in the menu. Only General models are recommended.
+
+[kind]
+name = "text"
+title = "Text (chat)"
+folder = "TextGen"
+port = 8082
+ready = "/health"    # answers when the model has loaded
+options = "--parallel 1"
+
+[program]
+name = "llama.cpp"
+executable = "llama-server"
+
+[program.windows]
+url = "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-vulkan-x64.zip"
+sha256 = "71436f810fce3195ce5f90603184cc14da31f5401c60d1624ef8c723ff74a0cd"
+
+[program.linux]
+url = "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-ubuntu-vulkan-x64.tar.gz"
+sha256 = "40233e459624654c2d05cc4e43df51c3072be4ac255e3d83e69380fe1a2708b0"
+
+[files.qwen35-9b]
+folder = "text"
+repo = "unsloth/Qwen3.5-9B-GGUF"
+path = "Qwen3.5-9B-Q4_K_M.gguf"
+revision = "3885219b6810b007914f3a7950a8d1b469d598a5"
+sha256 = "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+bytes = 5680522464
+
+[files.qwen35-4b]
+folder = "text"
+repo = "unsloth/Qwen3.5-4B-GGUF"
+path = "Qwen3.5-4B-Q4_K_M.gguf"
+revision = "e87f176479d0855a907a41277aca2f8ee7a09523"
+sha256 = "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+bytes = 2740937888
+
+[files.gemma4-e4b]
+folder = "text"
+repo = "unsloth/gemma-4-E4B-it-GGUF"
+path = "gemma-4-E4B-it-Q4_K_M.gguf"
+revision = "bfc15c382204943c3a8fff0c750b94ae2364d7a3"
+sha256 = "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87"
+bytes = 4977171584
+
+[files.gemma4-12b]
+folder = "text"
+repo = "unsloth/gemma-4-12b-it-GGUF"
+path = "gemma-4-12b-it-Q4_K_M.gguf"
+revision = "fc034cfff751157913579611efad8462ac1be606"
+sha256 = "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42"
+bytes = 7121861440
+
+[files.gpt-oss-20b]
+folder = "text"
+repo = "ggml-org/gpt-oss-20b-GGUF"
+path = "gpt-oss-20b-MXFP4.gguf"
+revision = "41e8a94d15d62070b36cf4553a0250717ecf46b8"
+sha256 = "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
+bytes = 12109566624
+
+[files.qwen38-27b]
+folder = "text"
+repo = "bartowski/Qwen3.8-27B-GGUF"
+path = "Qwen3.8-27B-Q4_K_M.gguf"
+revision = "87410e7b9a5c21e6ca70c0c9cc5237de909fe621"
+sha256 = "880a52af8317974f7b4b064a6bc29ff49e188b91aa218e08eea3078b6b1cc673"
+bytes = 17442399968
+
+[files.granite-8b]
+folder = "text"
+repo = "ibm-granite/granite-4.2-8b-GGUF"
+path = "granite-4.2-8b-Q4_K_M.gguf"
+revision = "40810e10af3567962da08f06a982d795f4238bd5"
+sha256 = "16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311"
+bytes = 5347917952
+
+[files.devstral-24b]
+folder = "text"
+repo = "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF"
+path = "Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf"
+revision = "6e458b8add42681bfd023de5eab93637694aaf82"
+sha256 = "d14ba9edee1bb4c4996a726deb81e49ae81800a3216f0774634238c380aee496"
+bytes = 14334446752
+
+[files.bible-4b]
+folder = "text"
+repo = "Ttimms/Bible-Assistant-Qwen3.5-4B-v3.2-GGUF"
+path = "bible-v3.2-4b-Q4_K_M.gguf"
+revision = "c6f5119cd90ecbc0b45feb26d0a26fad7e81e7d9"
+sha256 = "3890bc1183eb50ca3bbdfb324d7466bcd0895250986eed4d4faf4fee4590e823"
+bytes = 2708804000
+
+[files.gemmabible]
+folder = "text"
+repo = "rhemabible/GemmaBible"
+path = "merged.Q5_K_M.gguf"
+save_as = "GemmaBible-Q5_K_M.gguf"
+revision = "56b5ecb2d881dfb414fbd597501c81738e72ff41"
+sha256 = "16ff3482a650f57fdc670421139b4207cef67e23016db8cf3fb4a2c4eb0f8586"
+bytes = 5762907744
+
+[files.lfm25-8b]
+folder = "text"
+repo = "LiquidAI/LFM2.5-8B-A1B-GGUF"
+path = "LFM2.5-8B-A1B-Q4_K_M.gguf"
+revision = "49c14831707011e64d70b2ebd8462ba08d608434"
+sha256 = "4923ec14f06b968b74d663e5949867d2d9c3bf13a20b8be1a9f9af39989b2bb0"
+bytes = 5155564768
+
+[files.gemma4-26b]
+folder = "text"
+repo = "unsloth/gemma-4-26B-A4B-it-GGUF"
+path = "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf"
+revision = "c099eb48e663fd284577b04978a94ffccb261841"
+sha256 = "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f"
+bytes = 16947541728
+
+[files.gemma4-31b]
+folder = "text"
+repo = "unsloth/gemma-4-31B-it-GGUF"
+path = "gemma-4-31B-it-Q4_K_M.gguf"
+revision = "c1ac76e99d5513b141e8adde7288b85c3f9c32ec"
+sha256 = "38bd64c852c4b460434cc7162fa9bdcf242faf86502581a754cb72956bb17f84"
+bytes = 18323733440
+
+[files.qwen4-35b-1]
+folder = "text"
+repo = "unsloth/Qwen4-35B-A3B-GGUF"
+path = "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf"
+revision = "3260a77d6f04ad2a5b227b1915b6a1d148140fad"
+sha256 = "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832"
+bytes = 20516282464
+
+[files.qwen4-35b-2]
+folder = "text"
+repo = "unsloth/Qwen4-35B-A3B-GGUF"
+path = "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+revision = "3260a77d6f04ad2a5b227b1915b6a1d148140fad"
+sha256 = "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+bytes = 11520258240
+
+[files.qwen36-35b]
+folder = "text"
+repo = "unsloth/Qwen3.6-35B-A3B-GGUF"
+path = "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf"
+revision = "a483e9e6cbd595906af30beda3187c2663a1118c"
+sha256 = "ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61"
+bytes = 22134528992
+
+[files.deepseek-41-flash-1]
+folder = "text"
+repo = "unsloth/DeepSeek-V4.1-Flash-1017-GGUF"
+path = "UD-Q4_K_XL/DeepSeek-V4.1-Flash-1017-UD-Q4_K_XL-00001-of-00009.gguf"
+revision = "dfcee0ec8d6b874c6663eca0fc55d90ab32534c8"
+sha256 = "cc15d470afcb030558bbc4d8e2ccd840182e2e95de1a95198138efe63a5fd99f"
+bytes = 5780589
+
+[files.deepseek-41-flash-2]
+folder = "text"
+repo = "unsloth/DeepSeek-V4.1-Flash-1017-GGUF"
+path = "UD-Q4_K_XL/DeepSeek-V4.1-Flash-1017-UD-Q4_K_XL-00002-of-00009.gguf"
+revision = "dfcee0ec8d6b874c6663eca0fc55d90ab32534c8"
+sha256 = "17df217d8fc26a39f21ea40805dc6ab788c7ce8623a59a95c431051df7eafc94"
+bytes = 48129640000
+
+[files.deepseek-41-flash-3]
+folder = "text"
+repo = "unsloth/DeepSeek-V4.1-Flash-1017-GGUF"
+path = "UD-Q4_K_XL/DeepSeek-V4.1-Flash-1017-UD-Q4_K_XL-00003-of-00009.gguf"
+revision = "dfcee0ec8d6b874c6663eca0fc55d90ab32534c8"
+sha256 = "0c8065f620a049cb437024c54ff12c314c94603a1cc683f5191be4689d6d6d3b"
+bytes = 48129640000
+
+[files.deepseek-41-flash-4]
+folder = "text"
+repo = "unsloth/DeepSeek-V4.1-Flash-1017-GGUF"
+path = "UD-Q4_K_XL/DeepSeek-V4.1-Flash-1017-UD-Q4_K_XL-00004-of-00009.gguf"
+revision = "dfcee0ec8d6b874c6663eca0fc55d90ab32534c8"
+sha256 = "3bd8b2ebf8f51d8708a73ae0895f8d4acc7e4c983ba4e89d038492b203cc89ac"
+bytes = 48129640000
+
+[files.deepseek-41-flash-5]
+folder = "text"
+repo = "unsloth/DeepSeek-V4.1-Flash-1017-GGUF"
+path = "UD-Q4_K_XL/DeepSeek-V4.1-Flash-1017-UD-Q4_K_XL-00005-of-00009.gguf"
+revision = "dfcee0ec8d6b874c6663eca0fc55d90ab32534c8"
+sha256 = "929054a6bbf3701765779b58c37988b6c6284a3b8413901858b59c0e95f37cc3"
+bytes = 48129640000
+
+[files.deepseek-41-flash-6]
+folder = "text"
+repo = "unsloth/DeepSeek-V4.1-Flash-1017-GGUF"
+path = "UD-Q4_K_XL/DeepSeek-V4.1-Flash-1017-UD-Q4_K_XL-00006-of-00009.gguf"
+revision = "dfcee0ec8d6b874c6663eca0fc55d90ab32534c8"
+sha256 = "49d3de04bd6a09de786c9ef7db900eae02ee9fd391573f91a923013d7d5b24d3"
+bytes = 48129640000
+
+[files.deepseek-41-flash-7]
+folder = "text"
+repo = "unsloth/DeepSeek-V4.1-Flash-1017-GGUF"
+path = "UD-Q4_K_XL/DeepSeek-V4.1-Flash-1017-UD-Q4_K_XL-00007-of-00009.gguf"
+revision = "dfcee0ec8d6b874c6663eca0fc55d90ab32534c8"
+sha256 = "f18feae5878dd680f1ea87ecd1d84f4fb098480298b25a3162dcbdab8dc2ca5b"
+bytes = 48129640000
+
+[files.deepseek-41-flash-8]
+folder = "text"
+repo = "unsloth/DeepSeek-V4.1-Flash-1017-GGUF"
+path = "UD-Q4_K_XL/DeepSeek-V4.1-Flash-1017-UD-Q4_K_XL-00008-of-00009.gguf"
+revision = "dfcee0ec8d6b874c6663eca0fc55d90ab32534c8"
+sha256 = "12df293355efbd104b088a77e13ee22410fb1ec3f7ab3863947f09896e64bec7"
+bytes = 202758032592
+
+[files.deepseek-41-flash-9]
+folder = "text"
+repo = "unsloth/DeepSeek-V4.1-Flash-1017-GGUF"
+path = "UD-Q4_K_XL/DeepSeek-V4.1-Flash-1017-UD-Q4_K_XL-00009-of-00009.gguf"
+revision = "dfcee0ec8d6b874c6663eca0fc55d90ab32534c8"
+sha256 = "c21ad6105a780bc2f44eb7dd41f9b1a1efb4e8ec87618f60b733bc2652bd2ffe"
+bytes = 9165923392
+
+[files.devstral-24b-q3]
+folder = "text"
+repo = "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF"
+path = "Devstral-Small-2-24B-Instruct-2512-Q3_K_M.gguf"
+revision = "6e458b8add42681bfd023de5eab93637694aaf82"
+sha256 = "53466aa3e486e6f0068c2593d12aeb15fb079c1dfe443ab922c468c39761bd16"
+bytes = 11474619552
+
+[files.qwen3-coder-30b]
+folder = "text"
+repo = "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
+path = "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf"
+revision = "b17cb02dd882d5b6ab62fc777ad2995f19668350"
+sha256 = "fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad"
+bytes = 18556689568
+
+[files.qwen3-coder-next]
+folder = "text"
+repo = "unsloth/Qwen3-Coder-Next-GGUF"
+path = "Qwen3-Coder-Next-Q4_K_M.gguf"
+revision = "ce09c67b53bc8739eef83fe67b2f5d293c270632"
+sha256 = "9e6032d2f3b50a60f17ce8bf5a1d85c71af9b53b89c7978020ae7c660f29b090"
+bytes = 48528320544
+
+[files.glm-53-1]
+folder = "text"
+repo = "unsloth/GLM-5.3-GGUF"
+path = "UD-Q4_K_XL/GLM-5.3-UD-Q4_K_XL-00001-of-00011.gguf"
+revision = "346b3591c7f28d1a23716f97a065ecf12ec14771"
+sha256 = "02a3e367e8b5f5ee3341d556211faa2cc956c3e77ad0e298c6805323bfaeb02d"
+bytes = 9428677
+
+[files.glm-53-2]
+folder = "text"
+repo = "unsloth/GLM-5.3-GGUF"
+path = "UD-Q4_K_XL/GLM-5.3-UD-Q4_K_XL-00002-of-00011.gguf"
+revision = "346b3591c7f28d1a23716f97a065ecf12ec14771"
+sha256 = "374daff9e093b362a12ca89904fd0511df38b2a9794029e272c8639587a13402"
+bytes = 49433942336
+
+[files.glm-53-3]
+folder = "text"
+repo = "unsloth/GLM-5.3-GGUF"
+path = "UD-Q4_K_XL/GLM-5.3-UD-Q4_K_XL-00003-of-00011.gguf"
+revision = "346b3591c7f28d1a23716f97a065ecf12ec14771"
+sha256 = "9a13948a0c7747e374766ab32272e8bf5ee2ac260ed581419cc980c00df1bb9c"
+bytes = 48566415136
+
+[files.glm-53-4]
+folder = "text"
+repo = "unsloth/GLM-5.3-GGUF"
+path = "UD-Q4_K_XL/GLM-5.3-UD-Q4_K_XL-00004-of-00011.gguf"
+revision = "346b3591c7f28d1a23716f97a065ecf12ec14771"
+sha256 = "1fee29db6ab247f97e42cc7dd4132ce35f15f41fb42ba9110b73c25471171f9b"
+bytes = 48566415136
+
+[files.glm-53-5]
+folder = "text"
+repo = "unsloth/GLM-5.3-GGUF"
+path = "UD-Q4_K_XL/GLM-5.3-UD-Q4_K_XL-00005-of-00011.gguf"
+revision = "346b3591c7f28d1a23716f97a065ecf12ec14771"
+sha256 = "7d38557e09934a3f6cf4eb7aa7ea8c04929bf2d40db8ba8494529d51be04bb4e"
+bytes = 48566415136
+
+[files.glm-53-6]
+folder = "text"
+repo = "unsloth/GLM-5.3-GGUF"
+path = "UD-Q4_K_XL/GLM-5.3-UD-Q4_K_XL-00006-of-00011.gguf"
+revision = "346b3591c7f28d1a23716f97a065ecf12ec14771"
+sha256 = "3f6c47e4e32f7b1f9b844124622cc8d506facdb58e3304b9b4429b6c3af4f53d"
+bytes = 48566415136
+
+[files.glm-53-7]
+folder = "text"
+repo = "unsloth/GLM-5.3-GGUF"
+path = "UD-Q4_K_XL/GLM-5.3-UD-Q4_K_XL-00007-of-00011.gguf"
+revision = "346b3591c7f28d1a23716f97a065ecf12ec14771"
+sha256 = "03114618ca505e4dbd63e0c8fb478cb54db86ff32ddd3681160589d8a958db8e"
+bytes = 48566415136
+
+[files.glm-53-8]
+folder = "text"
+repo = "unsloth/GLM-5.3-GGUF"
+path = "UD-Q4_K_XL/GLM-5.3-UD-Q4_K_XL-00008-of-00011.gguf"
+revision = "346b3591c7f28d1a23716f97a065ecf12ec14771"
+sha256 = "e202e8679571572ae5ab490d021e3f0d0ada4794521464e6735e62516bedff96"
+bytes = 48566415136
+
+[files.glm-53-9]
+folder = "text"
+repo = "unsloth/GLM-5.3-GGUF"
+path = "UD-Q4_K_XL/GLM-5.3-UD-Q4_K_XL-00009-of-00011.gguf"
+revision = "346b3591c7f28d1a23716f97a065ecf12ec14771"
+sha256 = "05d81908bc8ffd1e2ff6bb6a4e7a347c455ce87d7d6c473415d37f1749f0a337"
+bytes = 48566415136
+
+[files.glm-53-10]
+folder = "text"
+repo = "unsloth/GLM-5.3-GGUF"
+path = "UD-Q4_K_XL/GLM-5.3-UD-Q4_K_XL-00010-of-00011.gguf"
+revision = "346b3591c7f28d1a23716f97a065ecf12ec14771"
+sha256 = "252eac782187e63ffdbf0650eb79538a53626991f7dfd06106cfbbd5eb1a0bb3"
+bytes = 48566415136
+
+[files.glm-53-11]
+folder = "text"
+repo = "unsloth/GLM-5.3-GGUF"
+path = "UD-Q4_K_XL/GLM-5.3-UD-Q4_K_XL-00011-of-00011.gguf"
+revision = "346b3591c7f28d1a23716f97a065ecf12ec14771"
+sha256 = "d69bc418b2a08103d1b42340e803e1a98582d3766e4593c4a490475ac5bb811b"
+bytes = 29314424736
+
+[files.glm-52-1]
+folder = "text"
+repo = "unsloth/GLM-5.2-GGUF"
+path = "UD-Q4_K_XL/GLM-5.2-UD-Q4_K_XL-00001-of-00011.gguf"
+revision = "abc55e72527792c6e77069c99b4cb7de16fa9f23"
+sha256 = "3256ac8c290273f0965ff39e93a8bcd07dc99bcd23e923bd4b7306ef39061038"
+bytes = 9423744
+
+[files.glm-52-2]
+folder = "text"
+repo = "unsloth/GLM-5.2-GGUF"
+path = "UD-Q4_K_XL/GLM-5.2-UD-Q4_K_XL-00002-of-00011.gguf"
+revision = "abc55e72527792c6e77069c99b4cb7de16fa9f23"
+sha256 = "aaedfb89d314d6967a80005b93a9c460a494babc6c3e4f0138e21891e21572e1"
+bytes = 49433942336
+
+[files.glm-52-3]
+folder = "text"
+repo = "unsloth/GLM-5.2-GGUF"
+path = "UD-Q4_K_XL/GLM-5.2-UD-Q4_K_XL-00003-of-00011.gguf"
+revision = "abc55e72527792c6e77069c99b4cb7de16fa9f23"
+sha256 = "a2b45b63075b2e1bc8a73c9ce531ccea54c03001286a80f77454871aa93fdca8"
+bytes = 48566415136
+
+[files.glm-52-4]
+folder = "text"
+repo = "unsloth/GLM-5.2-GGUF"
+path = "UD-Q4_K_XL/GLM-5.2-UD-Q4_K_XL-00004-of-00011.gguf"
+revision = "abc55e72527792c6e77069c99b4cb7de16fa9f23"
+sha256 = "b5404d8d17b63e127aa34c1f98cef64d3722050d8ef1a0792dba816477f4c606"
+bytes = 48566415136
+
+[files.glm-52-5]
+folder = "text"
+repo = "unsloth/GLM-5.2-GGUF"
+path = "UD-Q4_K_XL/GLM-5.2-UD-Q4_K_XL-00005-of-00011.gguf"
+revision = "abc55e72527792c6e77069c99b4cb7de16fa9f23"
+sha256 = "9ab79e1947115be35da815c1be2812a1451d3ec11f9f5d60dd3ba152e1ed5be2"
+bytes = 48566415136
+
+[files.glm-52-6]
+folder = "text"
+repo = "unsloth/GLM-5.2-GGUF"
+path = "UD-Q4_K_XL/GLM-5.2-UD-Q4_K_XL-00006-of-00011.gguf"
+revision = "abc55e72527792c6e77069c99b4cb7de16fa9f23"
+sha256 = "43a2631ee392492f8857bae6c88660e0f1cac0fd6bc40d832538ac5421b3167b"
+bytes = 48566415136
+
+[files.glm-52-7]
+folder = "text"
+repo = "unsloth/GLM-5.2-GGUF"
+path = "UD-Q4_K_XL/GLM-5.2-UD-Q4_K_XL-00007-of-00011.gguf"
+revision = "abc55e72527792c6e77069c99b4cb7de16fa9f23"
+sha256 = "1efd96717a956a160a1717999c7dedbe601b5787ea6220d8185d232e95eff893"
+bytes = 48566415136
+
+[files.glm-52-8]
+folder = "text"
+repo = "unsloth/GLM-5.2-GGUF"
+path = "UD-Q4_K_XL/GLM-5.2-UD-Q4_K_XL-00008-of-00011.gguf"
+revision = "abc55e72527792c6e77069c99b4cb7de16fa9f23"
+sha256 = "3460334e8148d12402c8f5adf684b132918504bbea4d3aecd74801121e8c8a99"
+bytes = 48566415136
+
+[files.glm-52-9]
+folder = "text"
+repo = "unsloth/GLM-5.2-GGUF"
+path = "UD-Q4_K_XL/GLM-5.2-UD-Q4_K_XL-00009-of-00011.gguf"
+revision = "abc55e72527792c6e77069c99b4cb7de16fa9f23"
+sha256 = "7f6be8ce1c9dcb973ede026b7341657f8add8617f386f77cc165ff697cf9620d"
+bytes = 48566415136
+
+[files.glm-52-10]
+folder = "text"
+repo = "unsloth/GLM-5.2-GGUF"
+path = "UD-Q4_K_XL/GLM-5.2-UD-Q4_K_XL-00010-of-00011.gguf"
+revision = "abc55e72527792c6e77069c99b4cb7de16fa9f23"
+sha256 = "6a26bf391e6f1de947e63016d11ada565f7476a06cb90b444f6db334baa949f9"
+bytes = 48566415136
+
+[files.glm-52-11]
+folder = "text"
+repo = "unsloth/GLM-5.2-GGUF"
+path = "UD-Q4_K_XL/GLM-5.2-UD-Q4_K_XL-00011-of-00011.gguf"
+revision = "abc55e72527792c6e77069c99b4cb7de16fa9f23"
+sha256 = "27032b927daa606872d887c56631c5278a788b39d219784b262e1df3d4cb851e"
+bytes = 29314424736
+
+[models."qwen3.5-4b"]
+title = "Qwen3.5 4B (quick, long chats)"
+group = "General"
+licence = "apache-2.0"
+rank = 40
+gpu_mb = 6000
+ram_mb = 8000
+files = { model = "qwen35-4b" }
+options = "--ctx-size 16384"
+
+[models."gemma-4-e4b"]
+title = "Gemma 4 E4B"
+group = "General"
+licence = "apache-2.0"
+rank = 30
+gpu_mb = 8000
+ram_mb = 12000
+files = { model = "gemma4-e4b" }
+options = "--ctx-size 8192"
+
+[models."qwen3.5-9b"]
+title = "Qwen3.5 9B"
+group = "General"
+licence = "apache-2.0"
+rank = 50
+gpu_mb = 8000
+ram_mb = 12000
+files = { model = "qwen35-9b" }
+options = "--ctx-size 16384"
+
+[models."gemma-4-12b"]
+title = "Gemma 4 12B (16 GB cards)"
+group = "General"
+licence = "apache-2.0"
+rank = 60
+gpu_mb = 12000
+ram_mb = 16000
+files = { model = "gemma4-12b" }
+options = "--ctx-size 16384"
+
+[models."gpt-oss-20b"]
+title = "gpt-oss 20B (16 GB cards)"
+group = "General"
+licence = "apache-2.0"
+rank = 70
+gpu_mb = 16000
+ram_mb = 24000
+files = { model = "gpt-oss-20b" }
+options = "--ctx-size 16384"
+
+[models."qwen3.8-27b"]
+title = "Qwen3.8 27B (24 GB cards)"
+group = "General"
+licence = "apache-2.0"
+rank = 80
+gpu_mb = 24000
+ram_mb = 32000
+files = { model = "qwen38-27b" }
+options = "--ctx-size 16384"
+
+[models."granite-4.2-8b"]
+title = "Granite 4.2 8B"
+group = "Programming"
+licence = "apache-2.0"
+rank = 20
+gpu_mb = 8000
+ram_mb = 12000
+files = { model = "granite-8b" }
+options = "--ctx-size 8192"
+never_recommend = true
+
+[models."devstral-small-2"]
+title = "Devstral Small 2 24B (24 GB cards)"
+group = "Programming"
+licence = "apache-2.0"
+rank = 25
+gpu_mb = 20000
+ram_mb = 24000
+files = { model = "devstral-24b" }
+options = "--ctx-size 32768"
+never_recommend = true
+
+[models."bible-assistant-4b"]
+title = "Bible Assistant 4B"
+group = "Bible study"
+licence = "apache-2.0"
+rank = 10
+gpu_mb = 6000
+ram_mb = 8000
+files = { model = "bible-4b" }
+options = "--ctx-size 8192"
+never_recommend = true
+system_prompt = "bible"   # catalogs/prompts/bible.txt, filled into its chat page
+
+[models."gemmabible"]
+title = "GemmaBible (backup)"
+group = "Bible study"
+licence = "apache-2.0"
+rank = 5
+gpu_mb = 8000
+ram_mb = 12000
+files = { model = "gemmabible" }
+options = "--ctx-size 8192"
+never_recommend = true
+system_prompt = "bible"   # catalogs/prompts/bible.txt, filled into its chat page
+
+[models."lfm2.5-8b"]
+title = "LFM2.5 8B (very fast)"
+group = "General"
+licence = "lfm1.0"
+rank = 45
+gpu_mb = 8000
+ram_mb = 12000
+files = { model = "lfm25-8b" }
+options = "--ctx-size 16384"
+never_recommend = true
+
+[models."gemma-4-26b"]
+title = "Gemma 4 26B (24 GB cards)"
+group = "General"
+licence = "apache-2.0"
+rank = 73
+gpu_mb = 24000
+ram_mb = 32000
+files = { model = "gemma4-26b" }
+options = "--ctx-size 16384"
+never_recommend = true
+
+[models."gemma-4-31b"]
+title = "Gemma 4 31B (24 GB cards)"
+group = "General"
+licence = "apache-2.0"
+rank = 74
+gpu_mb = 24000
+ram_mb = 32000
+files = { model = "gemma4-31b" }
+options = "--ctx-size 8192"
+never_recommend = true
+
+[models."qwen4-35b"]
+title = "Qwen4 35B (8 GB card with 32 GB RAM)"
+group = "General"
+licence = "apache-2.0"
+rank = 1
+gpu_mb = 8000
+ram_mb = 32000
+files = { model = "qwen4-35b-1" }
+more = ["qwen4-35b-2"]   # the other part of a split file
+# --fit-target: with the usual 1 GB left free on an 8 GB card, reading a long input ran out of card memory
+options = "--ctx-size 16384 --fit-target 2048"
+never_recommend = true
+
+[models."qwen3.6-35b"]
+title = "Qwen3.6 35B (24 GB cards)"
+group = "General"
+licence = "apache-2.0"
+rank = 75
+gpu_mb = 24000
+ram_mb = 32000
+files = { model = "qwen36-35b" }
+options = "--ctx-size 16384"
+never_recommend = true
+
+[models."deepseek-v4.1-flash"]
+title = "DeepSeek V4.1 Flash (server, 501 GB)"
+group = "General"
+licence = "mit"
+rank = 90
+gpu_mb = 24000
+ram_mb = 512000
+files = { model = "deepseek-41-flash-1" }
+more = ["deepseek-41-flash-2", "deepseek-41-flash-3", "deepseek-41-flash-4", "deepseek-41-flash-5", "deepseek-41-flash-6", "deepseek-41-flash-7", "deepseek-41-flash-8", "deepseek-41-flash-9"]   # the other parts of a split file
+options = "--ctx-size 8192"
+never_recommend = true
+
+[models."devstral-small-2-q3"]
+title = "Devstral Small 2 24B Q3 (16 GB cards)"
+group = "Programming"
+licence = "apache-2.0"
+rank = 23
+gpu_mb = 16000
+ram_mb = 24000
+files = { model = "devstral-24b-q3" }
+options = "--ctx-size 16384"
+never_recommend = true
+
+[models."qwen3-coder-30b"]
+title = "Qwen3 Coder 30B (24 GB cards)"
+group = "Programming"
+licence = "apache-2.0"
+rank = 30
+gpu_mb = 24000
+ram_mb = 32000
+files = { model = "qwen3-coder-30b" }
+options = "--ctx-size 32768"
+never_recommend = true
+
+[models."qwen3-coder-next"]
+title = "Qwen3 Coder Next (48 GB+, 49 GB file)"
+group = "Programming"
+licence = "apache-2.0"
+rank = 35
+gpu_mb = 48000
+ram_mb = 64000
+files = { model = "qwen3-coder-next" }
+options = "--ctx-size 32768"
+never_recommend = true
+
+[models."glm-5.3"]
+title = "GLM-5.3 (server, 467 GB)"
+group = "Programming"
+licence = "glm-5.3"
+rank = 40
+gpu_mb = 24000
+ram_mb = 512000
+files = { model = "glm-53-1" }
+more = ["glm-53-2", "glm-53-3", "glm-53-4", "glm-53-5", "glm-53-6", "glm-53-7", "glm-53-8", "glm-53-9", "glm-53-10", "glm-53-11"]   # the other parts of a split file
+options = "--ctx-size 8192"
+never_recommend = true
+
+[models."glm-5.2"]
+title = "GLM-5.2 (server, 467 GB)"
+group = "Programming"
+licence = "mit"
+rank = 41
+gpu_mb = 24000
+ram_mb = 512000
+files = { model = "glm-52-1" }
+more = ["glm-52-2", "glm-52-3", "glm-52-4", "glm-52-5", "glm-52-6", "glm-52-7", "glm-52-8", "glm-52-9", "glm-52-10", "glm-52-11"]   # the other parts of a split file
+options = "--ctx-size 8192"
+never_recommend = true
+
+# Muse Spark Open (Meta, Muse Model License). Needs a llama.cpp that knows the 'muse-spark' architecture (not checked against b13171).
+
+[files.muse-mmproj-q8]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "mmproj-Muse-Spark-Open-816B-A42B-Q8_0.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "c3a0613bb2be1dde38faec3d1d1bf2c118013626ab9623936de500a656232ed3"
+bytes = 2183868768
+
+[files.muse-mmproj-bf16]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "mmproj-Muse-Spark-Open-816B-A42B-BF16.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "5730a0433da65c61965319083d25fc7428800beb7bf76251b50109509be28558"
+bytes = 4097601888
+
+[files.muse-q2-k-1]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00001-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "b2eb6f55ee80b4e444fb1bde4dc89d1181fb9d159758307bf91a4118cce8b267"
+bytes = 13076032
+
+[files.muse-q2-k-2]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00002-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "95521bb77482a1add2fe0904231989ffcf71d2d23fc9d1f0bcaa8946abf85505"
+bytes = 14478453536
+
+[files.muse-q2-k-3]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00003-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "41475994c673ff77b45fde5c08c78f1f6076e4dfaed357379df6c2fe4ec01d6f"
+bytes = 14491559968
+
+[files.muse-q2-k-4]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00004-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "bfcf1ec3b2e4b7e17d2c81b40f58898a247e595660c9f8a8a9097c1f8dcd1b6c"
+bytes = 14457152512
+
+[files.muse-q2-k-5]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00005-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "5df604a09e98b3f8826baa824b4907c5fdec8fc24fa2b9dcefe3cbd6a500cd18"
+bytes = 14274123968
+
+[files.muse-q2-k-6]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00006-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "6dd515ac8bad381e27deec63b5bbb41af1ceaeae70a96738ec7dbbd58cc59e28"
+bytes = 14593436384
+
+[files.muse-q2-k-7]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00007-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "f3d1a3d2a8f3e7684424a8d8792bdd61e5f81e759d389132e5aaa81667a68152"
+bytes = 14468952032
+
+[files.muse-q2-k-8]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00008-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "c679ee13740e5749224e6a7048da9905b26c5f5ac4f41fed69ec3d77aec822c7"
+bytes = 14482647968
+
+[files.muse-q2-k-9]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00009-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "3051913d103acd1f586c3f800057a519520fb2655c12dc1ad909d89d9ea7bc4e"
+bytes = 14560507360
+
+[files.muse-q2-k-10]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00010-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "04e4dd83a1c6df022bfd5c984fefeeeee17fa1137364b90d50d39247e720714a"
+bytes = 14401744288
+
+[files.muse-q2-k-11]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00011-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "a2b0e2388ec4dddd78395c111d2ec3a0488f14bbab5d81d080ba9e1f643dd30b"
+bytes = 14389144896
+
+[files.muse-q2-k-12]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00012-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "00a5e2d7552de0827d38d96babf4820387f5ea4980092bed389a0b6289d11e09"
+bytes = 13435123040
+
+[files.muse-q2-k-13]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00013-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "8e8635adbef292dd6ef2343c9d8948590d9e8a3b3a910c64740bd128161c81ef"
+bytes = 14500832672
+
+[files.muse-q2-k-14]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00014-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "2dc5ea2e430dad4817c7c8b53a0e2eb4dd4d9c353cc57989f1d4d7ab5271e9d6"
+bytes = 14786238144
+
+[files.muse-q2-k-15]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00015-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "554ad60488a19822d4f5de376cdbcd264bd1916f7eb6a0ea4f0e4fa69ecfa07c"
+bytes = 14805982560
+
+[files.muse-q2-k-16]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00016-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "4b806c37c4d4099c82170072f218badaea37b4b5818edbe886b01040b00d8601"
+bytes = 14826285344
+
+[files.muse-q2-k-17]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00017-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "a2182d35b1e22f2d82cc211b8ed643c4b5dbb7fe17873a33a3c388b876cfdc8c"
+bytes = 14624608256
+
+[files.muse-q2-k-18]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00018-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "7f8804ef10ea21286f81c8318831531134126e33ae87bc5ae36c6e08411aaaa1"
+bytes = 14695471584
+
+[files.muse-q2-k-19]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00019-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "b248998747703705164c70abdbc89ad2f36d02d8adefc5349a6e556e84ea25b4"
+bytes = 14953127104
+
+[files.muse-q2-k-20]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00020-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "63a656b76e06a653c692c0bf2a00c41da04f67e7457e1338be2ea13b114a7cc7"
+bytes = 14731745952
+
+[files.muse-q2-k-21]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00021-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "66d559fb0ca7d696e65945874979cd036e6ab2947d92f842ab211d706c24ee7d"
+bytes = 14858035296
+
+[files.muse-q2-k-22]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q2_K-00022-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "e92b426bda3c944df756c1f3d37ea79b99cc0b6012f289660665fda102b108ca"
+bytes = 13252225312
+
+[files.muse-q4-k-s-1]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00001-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "a07d2a1f310d8c96c419a37dd6b92d4216e6b12bea76edefe9c517bb09d9e78d"
+bytes = 13075766
+
+[files.muse-q4-k-s-2]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00002-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "91381753cc67848ddee2910bcc2db37c5199235e8c42a705d46e66a74f8c9300"
+bytes = 23994805024
+
+[files.muse-q4-k-s-3]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00003-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "eb816acd2d281eeabfb6bb9e04767f0ddcfc71865890521a1c184b5ad05b8428"
+bytes = 24021542944
+
+[files.muse-q4-k-s-4]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00004-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "d1fe570e9977d156e5e4f5b0e6b84fdbc75523de470afdbaf1335808aa1e2a8b"
+bytes = 22859392000
+
+[files.muse-q4-k-s-5]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00005-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "9a3f0242098b7b8d2073661193830f5e41281bbe0822e35d977076284251b58a"
+bytes = 22112753856
+
+[files.muse-q4-k-s-6]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00006-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "6c8cbe29efb5dbb25356ee6c91ca3260d163c7607fc0a7dda13e8a84d77baec6"
+bytes = 22434163424
+
+[files.muse-q4-k-s-7]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00007-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "402775e8f598db4d3aaf88383a5a016f945aa259fc9a0f86adf788ce07851af5"
+bytes = 22383603680
+
+[files.muse-q4-k-s-8]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00008-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "92f35b3802e2976062d8466b688f8edd7fd9438e8a1c8a8a19f297b5ac0c217b"
+bytes = 22348016544
+
+[files.muse-q4-k-s-9]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00009-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "2d3d86d83729f3704c515362cc00fb3c1c407b2514c84ab37a50c39931f8fa5c"
+bytes = 22446323168
+
+[files.muse-q4-k-s-10]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00010-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "2f7f05f2fd834679455fd766b3396c51cf45871527bb7af88c360122e9e8fd82"
+bytes = 22289657248
+
+[files.muse-q4-k-s-11]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00011-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "1753f5f216941d2e62d64fee8430af0d887e9cef3609c2ab027399e85cab2a04"
+bytes = 22305500480
+
+[files.muse-q4-k-s-12]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00012-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "14fae0eec77fae3020801cea2759a34f48524ab2353194e74aeb8e223b24c75a"
+bytes = 20642600288
+
+[files.muse-q4-k-s-13]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00013-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "938e2ebc286055d095fc036d0570dd5bcc750b107f6d54c662f33f02005f9d88"
+bytes = 21263099296
+
+[files.muse-q4-k-s-14]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00014-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "88887ea7d2b083b3d5e71b8f931e5ddc28623b348f3441147be00f72d1b60d04"
+bytes = 22555137728
+
+[files.muse-q4-k-s-15]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00015-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "f1a7a9ac95b6ec4e972885874d73d622235145e3df0665759853c3da088b781f"
+bytes = 22574882144
+
+[files.muse-q4-k-s-16]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00016-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "8324b3046756ac9e7dea408c0353681dac3e516aeff2d48487514b3e9274cff9"
+bytes = 22604097824
+
+[files.muse-q4-k-s-17]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00017-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "a4065d88b568f073c16e7435ce6df3a68349135ebc172ffce92f91c06bef5790"
+bytes = 22446985216
+
+[files.muse-q4-k-s-18]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00018-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "1383d8a418493a09b3c63274d7ebd82860643cd9f00f9204c4b466e1e252df16"
+bytes = 22482196960
+
+[files.muse-q4-k-s-19]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00019-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "c23e8f8d7dce41c4fb05bd926b9b8b1e176b49d6c5791fb30ae020c6fbedd441"
+bytes = 22704200896
+
+[files.muse-q4-k-s-20]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00020-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "912f571ed46f392182228b2a3939409fe6d5ce416564309d02d928b60bc5c332"
+bytes = 22518471328
+
+[files.muse-q4-k-s-21]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00021-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "83bfb163e08ccab81c9682158ec72979b989ad52405abb407e03960d612cf1e9"
+bytes = 22626934880
+
+[files.muse-q4-k-s-22]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q4_K_S-00022-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "11bfa1873f74e86b462c91b417de437126bf7e84f2f45d30365c50335e329ce0"
+bytes = 20441786656
+
+[files.muse-q8-0-1]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q8_0-00001-of-00010.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "f5d73f5091cfc885efcf98c976a4e5b611ac401a47620f71b57624ff51d9c9f0"
+bytes = 13075817
+
+[files.muse-q8-0-2]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q8_0-00002-of-00010.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "a07475b341428f341edc1e12c0215806755f93970f16335a25082ad9b422bfb9"
+bytes = 98230657216
+
+[files.muse-q8-0-3]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q8_0-00003-of-00010.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "26b1e7453dbe3a7096d9c5ef4e2706e85eb24f6c6553ad0bf2be4c3aa0f509da"
+bytes = 97674219648
+
+[files.muse-q8-0-4]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q8_0-00004-of-00010.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "d50a9401d98942ea10219e8e03e0f08c3ecb2cce1f3aaa23c5cc6c5db4ea8297"
+bytes = 98064474912
+
+[files.muse-q8-0-5]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q8_0-00005-of-00010.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "22532f74b32c43081b16bcc2ef65df03041a1574c183f7262e3e8a42f42dabc8"
+bytes = 98039295264
+
+[files.muse-q8-0-6]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q8_0-00006-of-00010.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "702124c9dc6642c061533ad38ef3e078b4ffb3fbe4b078e62a45fc60fd6d5b7d"
+bytes = 99523447872
+
+[files.muse-q8-0-7]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q8_0-00007-of-00010.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "a7e78d2e9e38dcf9d80915f7d6925b09d118026adba39ea4a1b491dac4988cee"
+bytes = 99888285472
+
+[files.muse-q8-0-8]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q8_0-00008-of-00010.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "8ce1282f6fcd2ed99e6e2dc6c3c12efc645722bc28e6c5e00dca5ec263e7e40d"
+bytes = 97987574816
+
+[files.muse-q8-0-9]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q8_0-00009-of-00010.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "22d2058a342277869f86f59fe359cd3c4886c03d99c96ed4d5fdbc55128e7504"
+bytes = 97987148288
+
+[files.muse-q8-0-10]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-Q8_0-00010-of-00010.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "1f386c819dea90ec04056d9115edaa6f23bd756c7dd0bf002aabed6bce095208"
+bytes = 84240009568
+
+[files.muse-bf16-1]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00001-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "6905e84a445bea02a0028026416b2a8bfce45d352e7465c715618981a90e14a6"
+bytes = 13075766
+
+[files.muse-bf16-2]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00002-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "833d1a050dbf2d0df1ab0434862ab952351f43fcbeb4afe9602d599dc0bb364c"
+bytes = 79265245984
+
+[files.muse-bf16-3]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00003-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "38cb0d7f6518ebf311d5fe7cfb9df1090d88ca2c4745496a170fe11810c90a0e"
+bytes = 79323441184
+
+[files.muse-bf16-4]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00004-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "ae8c70830a9402a76cd5d74a713f75dfeb8a0e21353f1af3323ddf57bc28c1f6"
+bytes = 78945625088
+
+[files.muse-bf16-5]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00005-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "92b16e78262d91bbbc11ad8598b759a022302a3384f21f54af5c94fbf8c8d335"
+bytes = 78383536320
+
+[files.muse-bf16-6]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00006-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "61af56ce1e52da414f8abc990510e4bb391083dd556a511ca2bbf785c285b629"
+bytes = 79021615840
+
+[files.muse-bf16-7]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00007-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "db388f8242f50c3fb30fab17f28a8deb7d3be7703b754d5ca847758c45b68f62"
+bytes = 79298211808
+
+[files.muse-bf16-8]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00008-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "9aa5d4c423fa6e1dad1a676fd0d2350eb7a8765b4f4a682ce8628e9828032af7"
+bytes = 78971120544
+
+[files.muse-bf16-9]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00009-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "d3eb0a97f0d831745277f26dfb1fc859679136d21151601cb2af230d912623c9"
+bytes = 79163799008
+
+[files.muse-bf16-10]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00010-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "23e210077767f50798be69e3858a7b3cf950e768c684b89146128d694d3681fb"
+bytes = 78946315680
+
+[files.muse-bf16-11]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00011-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "8be485922a54e13a7e80c2216b318986e41a2180475ecce5881413d6ad05caaa"
+bytes = 79063346496
+
+[files.muse-bf16-12]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00012-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "17b0a5b891c49280de1a453f15b451d0d897bc5d31ae5a4ef52e90b96960de67"
+bytes = 73179501920
+
+[files.muse-bf16-13]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00013-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "10a1c105deea5d825f8747bc47522d1615102fe713fc910bf3b8a636de1bcd68"
+bytes = 73607108000
+
+[files.muse-bf16-14]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00014-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "657a9809b41ca31718e39070fb5e235b80097cbccdff617d6a7425e51f15c2b8"
+bytes = 78979536576
+
+[files.muse-bf16-15]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00015-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "5083f9a1381acc8f69e904b035a2a7146f1684684335d7ed4a368d86323ba3e6"
+bytes = 78963105120
+
+[files.muse-bf16-16]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00016-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "11c721bb388e36d9140ad3807f28fa0b2ba5888847d3707278ce78915aae4031"
+bytes = 79088789792
+
+[files.muse-bf16-17]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00017-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "dbad3ab22b1bf04d48d39aae1c6bdf5f57df3a9cd48902f86e84d9699d5dd658"
+bytes = 79130906624
+
+[files.muse-bf16-18]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00018-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "bcf23da60623c24c890f7079bdd76f8ba9204cb543f5de9e237eee2dae48826a"
+bytes = 78937528800
+
+[files.muse-bf16-19]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00019-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "160a75d1b6ccd30ae694d3fb8aca975ec82005587ec5e845963205ac693e7586"
+bytes = 79088229568
+
+[files.muse-bf16-20]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00020-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "0fbede542e0b8adb7caa8297dc3a124c30493b2178d8d5bfbeaeb96e9052aa31"
+bytes = 79005260448
+
+[files.muse-bf16-21]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00021-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "0a54efeabb8aabe1c8cd70223d8c8721fb271f1905d7780cd9d5ca82acf60ffe"
+bytes = 79046615136
+
+[files.muse-bf16-22]
+folder = "text"
+repo = "ggml-org/Muse-Spark-Open-816B-A42B-GGUF"
+path = "Muse-Spark-Open-816B-A42B-BF16-00022-of-00022.gguf"
+revision = "ada96652107984f184027153a77ec250d67ed271"
+sha256 = "310c0237f4b95ad6f20c6fcd1af57d6970ac16a1f1e770a295b0d2d21d08faa0"
+bytes = 70842640672
+
+[models."muse-spark-open-q2-k"]
+title = "Muse Spark Open Q2_K (server, 304 GB)"
+group = "Programming"
+licence = "muse-model-license"
+rank = 42
+gpu_mb = 24000
+ram_mb = 340000
+files = { model = "muse-q2-k-1", mmproj = "muse-mmproj-q8" }
+more = ["muse-q2-k-2", "muse-q2-k-3", "muse-q2-k-4", "muse-q2-k-5", "muse-q2-k-6", "muse-q2-k-7", "muse-q2-k-8", "muse-q2-k-9", "muse-q2-k-10", "muse-q2-k-11", "muse-q2-k-12", "muse-q2-k-13", "muse-q2-k-14", "muse-q2-k-15", "muse-q2-k-16", "muse-q2-k-17", "muse-q2-k-18", "muse-q2-k-19", "muse-q2-k-20", "muse-q2-k-21", "muse-q2-k-22"]   # the other parts of a split file
+options = "--ctx-size 8192 --temp 1.0 --top-p 1.0"
+never_recommend = true
+
+[models."muse-spark-open-q4-k-s"]
+title = "Muse Spark Open Q4_K_S (server, 470 GB)"
+group = "Programming"
+licence = "muse-model-license"
+rank = 43
+gpu_mb = 24000
+ram_mb = 512000
+files = { model = "muse-q4-k-s-1", mmproj = "muse-mmproj-q8" }
+more = ["muse-q4-k-s-2", "muse-q4-k-s-3", "muse-q4-k-s-4", "muse-q4-k-s-5", "muse-q4-k-s-6", "muse-q4-k-s-7", "muse-q4-k-s-8", "muse-q4-k-s-9", "muse-q4-k-s-10", "muse-q4-k-s-11", "muse-q4-k-s-12", "muse-q4-k-s-13", "muse-q4-k-s-14", "muse-q4-k-s-15", "muse-q4-k-s-16", "muse-q4-k-s-17", "muse-q4-k-s-18", "muse-q4-k-s-19", "muse-q4-k-s-20", "muse-q4-k-s-21", "muse-q4-k-s-22"]   # the other parts of a split file
+options = "--ctx-size 8192 --temp 1.0 --top-p 1.0"
+never_recommend = true
+
+[models."muse-spark-open-q8-0"]
+title = "Muse Spark Open Q8_0 (server, 872 GB)"
+group = "Programming"
+licence = "muse-model-license"
+rank = 44
+gpu_mb = 24000
+ram_mb = 960000
+files = { model = "muse-q8-0-1", mmproj = "muse-mmproj-q8" }
+more = ["muse-q8-0-2", "muse-q8-0-3", "muse-q8-0-4", "muse-q8-0-5", "muse-q8-0-6", "muse-q8-0-7", "muse-q8-0-8", "muse-q8-0-9", "muse-q8-0-10"]   # the other parts of a split file
+options = "--ctx-size 8192 --temp 1.0 --top-p 1.0"
+never_recommend = true
+
+[models."muse-spark-open-bf16"]
+title = "Muse Spark Open BF16 (server, 1640 GB)"
+group = "Programming"
+licence = "muse-model-license"
+rank = 45
+gpu_mb = 24000
+ram_mb = 1800000
+files = { model = "muse-bf16-1", mmproj = "muse-mmproj-bf16" }
+more = ["muse-bf16-2", "muse-bf16-3", "muse-bf16-4", "muse-bf16-5", "muse-bf16-6", "muse-bf16-7", "muse-bf16-8", "muse-bf16-9", "muse-bf16-10", "muse-bf16-11", "muse-bf16-12", "muse-bf16-13", "muse-bf16-14", "muse-bf16-15", "muse-bf16-16", "muse-bf16-17", "muse-bf16-18", "muse-bf16-19", "muse-bf16-20", "muse-bf16-21", "muse-bf16-22"]   # the other parts of a split file
+options = "--ctx-size 8192 --temp 1.0 --top-p 1.0"
+never_recommend = true
