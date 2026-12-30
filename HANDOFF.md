@@ -21,7 +21,7 @@ The owner's Windows PC had its card marked (dropped twice while running an image
 
 ## Compressing unused models (2026-12-26)
 
-`workbench compress` / `recall` (`workbench/packed.py`) use SmartPack (its `append` branch, merged into `main` 2026-12-27); README has the commands. Built and tried on EntropyAsylum (Windows):
+`workbench compress` / `recall` (`workbench/packed.py`) use SmartPack (its `append` branch, merged into `main` 2026-12-27); README has the commands. Built and tried on a Windows computer:
 
 - SmartPack 95dc9a9 builds with MSVC and passes its self-test and `windowscheck.py` (symbolic links skipped: no rights). An `a` killed after 12 s left a good archive, and adding again worked.
 - All 26 cached models packed one at a time and restored byte-identical: 66.3 to 58.3 GB. The 14 that save 10% or more: 22.5 GB, saving 5.0 GB, about 5 min to pack and 3 min to unpack them all. Quantized models mostly save 5-8%.
@@ -498,7 +498,7 @@ graphics cards and crashed servers". `tests/test_health.py`; also tried with a s
 NOT tried: a real card loss, a real `muster flag`, or the Linux side. A keep-alive already running keeps the old code until its session is
 restarted. The log patterns are guesses from Vulkan/CUDA wording; if a card dies and nothing is recorded, look at the server log first.
 
-## TheAsylumDossiers RX 580: hang fixed by the clock cap (2026-12-26)
+## server5 RX 580: hang fixed by the clock cap (2026-12-26)
 
 - The card (Sapphire, PCI id 1002:67df, 8 GB) dropped off the PCIe bus (`device lost from bus`, reset -19) under `sd-server` (2026-12-23 22:16,
   12-24 10:40) and `llama-server` (vision, 12-24 12:25). The cap was not installed on this computer. Whether it is the same card or computer as the
