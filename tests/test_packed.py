@@ -119,6 +119,15 @@ class Packed(unittest.TestCase):
         self.assertTrue((packed.folder() / "m.smpk.par2").is_file())
         self.assertEqual(packed.archive(other), packed.archive(self.entry))
 
+    def test_very_large_models_are_packed_only_when_named(self):
+        with mock.patch.object(packed, "MAX_MODEL_GB", len(DATA) / 2e9):
+            self.assertEqual(packed.unarchived(self.cat), {})
+            freed, skipped = self.pack_all()
+            self.assertEqual(freed, [])
+            self.assertIn("not archived", skipped[0]["why"])
+            freed, _ = self.pack_all(names=("m",))
+        self.assertEqual(freed, [len(DATA)])
+
     def test_families(self):
         for model, family in (("sdxl", "sdxl"), ("animagine-xl", "sdxl"), ("anima-base", "anima"), ("flux3-klein", "flux"),
                               ("qwen-image-21", "qwen-image"), ("qwen3.6-35b", "qwen"), ("gemmabible", "gemma"), ("ltx25-q4", "ltx25")):

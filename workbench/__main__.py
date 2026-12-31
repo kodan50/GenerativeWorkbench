@@ -589,7 +589,7 @@ def run(args):
         if args.models and not args.keep:
             lines += [f"  {r['file']}: kept in the cache, {r['why']}" for r in skipped]
         elif skipped and not args.keep:
-            lines.append(f"  ({len(skipped)} file(s) stay in the cache: recently used, in use, or linked from elsewhere)")
+            lines.append(f"  ({len(skipped)} file(s) stay in the cache: recently used, in use, linked from elsewhere, or too large to archive)")
         if not args.yes and lines:
             lines.append(f"Archives go in {packed.folder()}, each with {packed.RECOVERY}% recovery data. Run again with --yes to do it.")
         return ({"folder": str(packed.folder()), "to_archive": sizes, "failed": failed, "deleted": deleted,

@@ -10,7 +10,10 @@ Uses SmartPack (kodan50/SmartPack; a copy is in smartpack/, see its SOURCE.txt):
 choice, each with PAR2 recovery files beside it. index.json there says which archive holds which file (a
 copy stays in the cache). A file is deleted only after its archive passed a full test. A model has a second
 name (a hard link) in its program's models folder; both names go, or nothing would be freed. Only files the
-catalogs or installed add-ons name are touched (an add-on's files have their own archive, addon-<name>). Your own checkpoints are never touched."""
+catalogs or installed add-ons name are touched (an add-on's files have their own archive, addon-<name>). Your own checkpoints are never touched.
+
+Very large models (over common.MAX_MODEL_GB) are left as they are unless named: packing them takes many hours
+and saves very little."""
 import json
 import os
 import re
@@ -23,7 +26,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from . import catalog, common, install, system
-from .common import Problem, say
+from .common import MAX_MODEL_GB, Problem, say
 
 DAYS = 30           # not used for this long: stale
 RECOVERY = 5        # per cent of recovery data beside each archive
@@ -81,6 +84,15 @@ def _named(cat, names):
     extra = _addon_entries()
     return {e["sha256"] for n in names for e in
             (catalog.files(cat, n).values() if n in cat["models"] else [a for a in extra if a["addon"] == n])}
+
+
+def _very_large(cat):
+    """sha256 of the files that only very large models use (all of a model's files count towards its size)."""
+    large, others = set(), set()
+    for model in cat["models"]:
+        files = {e["sha256"]: e["bytes"] for e in catalog.files(cat, model).values()}
+        (large if sum(files.values()) > MAX_MODEL_GB * 1e9 else others).update(files)
+    return large - others
 
 
 # ------------------------------------------------------------------ what was used, and the settings
@@ -254,6 +266,7 @@ def candidates(cat, running, days=DAYS, names=()):
     with _locked():
         used = _used()
     wanted = _named(cat, names)
+    large = set() if names else _very_large(cat) - set(index())
     now = time.time()
     found, skipped = [], []
     for sha, entries in _entries(cat).items():
@@ -265,6 +278,7 @@ def candidates(cat, running, days=DAYS, names=()):
         idle = (now - last_used(entry, used)) / 86400
         row = {"file": source.name, "sha256": sha, "bytes": source.stat().st_size, "days_unused": int(idle)}
         why = ("a running server uses it" if sha in held
+               else f"over {MAX_MODEL_GB} GB, so it is not archived" if sha in large
                else f"used {int(idle)} day(s) ago" if not names and idle < days
                else "something else also links to it, so no space would be freed" if source.stat().st_nlink > 1 + len(_links(cat, entries))
                else "")
@@ -276,13 +290,15 @@ def candidates(cat, running, days=DAYS, names=()):
 
 
 def unarchived(cat, names=()):
-    """{family: [cached file]} still to be put in an archive (names: only these models' files)."""
+    """{family: [cached file]} still to be put in an archive (names: only these models' files).
+    Very large models only when named."""
     held, group = index(), families(cat)
     wanted = _named(cat, names)
+    large = set() if names else _very_large(cat)
     found = {}
     for sha, entries in _entries(cat).items():
         source = next((catalog.cached(e) for e in entries if catalog.cached(e).is_file()), None)
-        if not source or (names and sha not in wanted) or (sha in held and (folder() / held[sha][0]).is_file()):
+        if not source or sha in large or (names and sha not in wanted) or (sha in held and (folder() / held[sha][0]).is_file()):
             continue
         found.setdefault(group.get(sha, "other"), []).append(source)
     return {name: sorted(files) for name, files in sorted(found.items())}

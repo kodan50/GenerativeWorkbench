@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "cache"                 # downloads; survives uninstall
 PICTURES = ROOT / "Creations" / "Images"   # what the web programs make; survives uninstall
 STATE = CACHE / "running.json"         # servers this workbench started
+MAX_MODEL_GB = 100                     # larger models are very large: not fetched or compressed unless named
 
 
 class Problem(Exception):

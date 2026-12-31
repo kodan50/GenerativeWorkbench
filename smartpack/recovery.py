@@ -102,7 +102,7 @@ def create(archive, percent, progress=None):
     folder, name = os.path.split(archive)
     say(progress, f"making {percent}% recovery data...")
     with tempfile.TemporaryDirectory(prefix=".smpk-par2-", dir=folder) as work:
-        code = run("c", "-q", f"-r{percent}", "-B" + folder, "--", os.path.join(work, name), archive)
+        code = run("c", "-q", f"-r{percent}", "-n1", "-B" + folder, "--", os.path.join(work, name), archive)
         made = sorted(os.listdir(work))
         if code or name + ".par2" not in made:
             raise Error(f"par2 could not make the recovery data (its exit status was {code})")

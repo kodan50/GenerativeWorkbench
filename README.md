@@ -143,6 +143,8 @@ nothing is deleted before the archive holding it has passed a full test.
 - This also happens by itself: after a start or stop, at most once a day, a low-priority background run
   archives and deletes what has gone stale. `--auto 60` changes the number of days, `--auto off` stops it.
   A model counts as used when it is downloaded, started or unpacked. `cache/usage.log` lists what happened.
+- Models over 100 GB (the very large text models) are not compressed: it takes many hours and saves very little.
+  `workbench compress <model> --yes` does one anyway.
 - A file that something else also links to (an older copy of this folder, say) is archived but not deleted,
   since deleting it would free nothing.
 - **Recovery data repairs damage, not a lost drive.** Keep a second copy of the folder somewhere else.
