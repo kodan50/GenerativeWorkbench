@@ -14,9 +14,10 @@ import farm  # noqa: E402
 import phrases  # noqa: E402
 
 FAKE = textwrap.dedent("""
-    import json, sys
+    import json, pathlib, sys, time
     out = lambda m: print(json.dumps(m), flush=True)
     dies = "dies" in sys.argv
+    asked = pathlib.Path(__file__).with_name("asked")   # the card that dies has been handed a batch
     out({"ready": "pretend card"})
     while True:
         line = sys.stdin.buffer.readline()
@@ -27,8 +28,12 @@ FAKE = textwrap.dedent("""
             sys.stdin.buffer.read(request["size"])
             out({"ok": True})
         elif dies:
+            asked.touch()
             break
         else:
+            deadline = time.time() + 30
+            while "beside-dying" in sys.argv and not asked.exists() and time.time() < deadline:
+                time.sleep(0.01)
             out({"scores": {"score": [len(w) for w in request["words"]]}})
 """)
 
@@ -64,9 +69,10 @@ class Splitting(unittest.TestCase):
 
     def test_a_card_that_fails_is_left_out_and_its_words_go_to_another(self):
         words = [("x" * n) for n in range(1, 40)]
-        found = self.farm("dies", "works")
+        # the working card waits, or it can finish every batch before the other has started
+        found = self.farm("dies", "beside-dying")
         self.assertEqual(found.scan(self.folder / "a.safetensors", words), {"score": list(range(1, 40))})
-        self.assertEqual([w.name.split()[0] for w in found.workers], ["works"])
+        self.assertEqual([w.name.split()[0] for w in found.workers], ["beside-dying"])
 
 
 class Phrases(unittest.TestCase):
