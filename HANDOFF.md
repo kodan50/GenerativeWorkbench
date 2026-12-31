@@ -4,6 +4,17 @@ For the next session. [README.md](README.md) has the commands. The owner removed
 on 2026-12-13 after taking what they wanted from it; it is in git history. Branch `windows-rewrite` (pushed). `main` is the old
 Linux version and is untouched.
 
+## Launchers no longer reinstall Python on every command (2026-12-30)
+
+`workbench.cmd` / `workbench.sh` ran `uv python install 3.12` each time. On Windows that rewrites the link to Python
+even when it is installed, so a command starting at that moment failed ("python312.dll was not found", or a missing
+standard module). Now they install only when `uv python find` finds nothing.
+
+- Tried on Windows, `--help`, 600 runs 12 at once: old launcher 406 succeeded, new one 600.
+- `workbench.sh`: its branches were tried with a stand-in `uv` in Git Bash, not on Linux.
+- Newer 3.12 patch releases are no longer picked up by themselves (`uv python upgrade 3.12`, with the
+  workbench's `UV_PYTHON_INSTALL_DIR`, gets them).
+
 ## TO-DO: show this computer's own dropped card in Muster (asked 2026-12-26, not started)
 
 The owner's Windows PC had its card marked (dropped twice while running an image model; `workbench health` shows it, and

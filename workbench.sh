@@ -21,8 +21,11 @@ if [ ! -x "$UV" ]; then
 fi
 
 export UV_PYTHON_INSTALL_DIR="$ROOT/cache/uv/python" UV_CACHE_DIR="$ROOT/cache/uv/uv-cache"
-"$UV" python install 3.12 --no-config --quiet --no-bin
-PY=$("$UV" python find 3.12 --no-config --managed-python)
+# Install only when Python is missing: "python install" can rewrite the link to Python while another command starts it.
+if ! PY=$("$UV" python find 3.12 --no-config --managed-python 2>/dev/null); then
+    "$UV" python install 3.12 --no-config --quiet --no-bin
+    PY=$("$UV" python find 3.12 --no-config --managed-python)
+fi
 # first run: what the model library needs to compress (it is tried again when first used)
 [ -z "${first_run:-}" ] || PYTHONPATH="$ROOT" "$PY" -B -P -m workbench compress --setup >/dev/null || true
 PYTHONPATH="$ROOT" exec "$PY" -B -P -m workbench "$@"
