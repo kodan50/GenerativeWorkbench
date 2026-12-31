@@ -86,3 +86,20 @@ class ImageServer:
         with urllib.request.urlopen(request, timeout=900) as response:
             pictures = json.load(response)["images"]
         return [Image.open(io.BytesIO(base64.b64decode(p))).convert("RGB") for p in pictures]
+
+
+class RemoteImageServer(ImageServer):
+    """The same on another computer (workbench/triggerpaint.py); draw() is used unchanged."""
+
+    def __init__(self, node, checkpoint, lora_dir):
+        self.node, self.args = node, (checkpoint, lora_dir)
+
+    def __enter__(self):
+        sys.path.append(str(lib.WORKBENCH))
+        from workbench import triggerpaint
+        self.context = triggerpaint.server(self.node, *self.args)
+        self.url = self.context.__enter__()
+        return self
+
+    def __exit__(self, *problem):
+        return self.context.__exit__(*problem)

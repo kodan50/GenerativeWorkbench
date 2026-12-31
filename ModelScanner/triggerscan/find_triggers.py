@@ -15,6 +15,7 @@ It needs --images; without --model, plain SD 1.5 is used. The word scan itself d
 """
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -289,7 +290,8 @@ def main(argument, images=False, strength=0.8, top=20, model=None, phrases=False
         print(f"\nDrawing {len(words)} candidate words; roughly {minutes} minutes on a 3070 Ti...", flush=True)
         if len(mine) > MY_WORDS_DRAWN:
             print(f"Only the first {MY_WORDS_DRAWN} of your words are drawn; all of them are ranked.")
-        report += "\n\n" + check_words.run(path, words, vocabulary, folder, strength, model)
+        others = json.loads(os.environ.get("TRIGGERSCAN_PAINTERS") or "[]")   # set by workbench/triggers.py
+        report += "\n\n" + check_words.run(path, words, vocabulary, folder, strength, model, others)
         (folder / "report.md").write_text(report, encoding="utf-8")
         print(report[report.index("## Image test"):])
     elif images:
