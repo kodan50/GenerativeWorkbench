@@ -52,6 +52,8 @@ def run(paths, images=False, model=None, strength=0.8, top=20, redo=False, yes=F
     with farm as workers:
         if workers:
             env["TRIGGERSCAN_WORKERS"] = json.dumps(workers)
+            others = list(dict.fromkeys(w["name"] for w in workers if w["name"] != "this computer"))
+            env["TRIGGERSCAN_PAINTERS"] = json.dumps(others if images else [])
         done = subprocess.run(command, env=env, stdout=subprocess.PIPE if as_json else None,
                               encoding="utf-8", errors="replace")
     answer = {}

@@ -29,7 +29,12 @@ only the real words among them are joined into phrases; the single-word list sti
 add `this` for this computer's card too, or say `all` for every other computer that is on and free. Each
 computer is claimed for the run, gets the scan's code and model files from here, and sets up the add-on
 (it downloads the Python packages itself). Words go out in batches as cards come free. A card that fails is
-left out and its batch goes to another. Only the scan is split; `--images` still draws on this computer.
+left out and its batch goes to another.
+
+With `--images`, the other computers named draw test pictures too, from this computer's checkpoint. Each takes
+the next word when it is free and draws its own pictures without a word to compare with, since cards differ a
+little. A computer with an open `workbench remote` session or an image server running is left alone. If a run is
+ended from outside, `workbench remote stop --on NAME` stops what it started there.
 
 A 4 GB card can do SDXL, only just. A card that cannot is left out and the others do its share.
 

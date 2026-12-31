@@ -567,3 +567,10 @@ on Windows without recovery data (no par2 there). Not tried: the trigger scan's 
 SmartPack is now bundled in `smartpack/` (see SOURCE.txt) and par2 is fetched on first run or first use (`compress --setup`).
 Tried on Debian 13 (server4): tests, building the packer, the Linux par2, repair. Not tried: a whole install from
 install-windows.ps1 or a first run of workbench.sh.
+
+## Trigger test pictures on several computers, 2026-12-31
+
+`triggers --images --on ...` now shares the drawing too (`workbench/triggerpaint.py`, `check_words.draw_words`).
+Tried with stand-ins only (`tests/test_triggerpaint.py`, and a full `check_words.run` with fake servers): no real
+picture has been drawn on another computer. The scan's own tests need numpy, so they are skipped outside its venv.
+Not handled: a run killed from outside leaves the remote session until `workbench remote stop`.
