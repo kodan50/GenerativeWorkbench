@@ -42,6 +42,13 @@ The owner's Windows PC had its card marked (dropped twice while running an image
 - Not tried: the real `D:` cache, Linux, another computer, an app start with compressed models, the menu (it does not say which models are compressed).
 - SmartPack calls its format unfinished. Only catalog models are compressed, so a bad archive costs a download.
 
+## Packing the whole catalog (2026-12-29)
+
+96 files, every catalog model up to 100 GB: 837.3 GB to 723.2 GB of archives plus 36.2 GB of recovery data,
+77.9 GB (9.3%) saved. Saved, recovery data counted: anima 32%, ace and krea2 26%, sdxl 24%, qwen-image 20%,
+ltx25 19%; qwen, gemma, gpt, wan and flux 2-4%. qwen (11 files, 161 GB) took about 6 hours. So the owner decided
+(2026-12-30) that very large models (over 100 GB) are not compressed; `compress <model>` still does one.
+
 ## Copy progress, awkward file names (2026-12-24)
 
 - `sync.stream` replaces `scp -q`: the file goes through `ssh cat`, with a `Sending NAME: 37% (...)` line every 2 s (the calling program draws a bar from it). Names are quoted properly: an apostrophe (`80'sFusion...`) used to break the copy and drop the computer from `--spread`. Checked for real: 300 MB to another computer, hash matched.

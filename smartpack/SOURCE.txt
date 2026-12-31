@@ -2,4 +2,5 @@ smartpack, smpk.py, recovery.py, src/ and tensorpack.exe come from kodan50/Smart
 tensorpack.exe (Windows): built on 2026-12-27 with WinLibs ucrt g++ 16.2.0, static, no -march=native:
   g++ -std=c++17 -O3 -static -pthread -Isrc src/tensorpack.cpp src/formats/*.cpp src/codecs/*.cpp -o tensorpack.exe -lshell32
 On Linux the workbench builds tensorpack from src/. par2 (GPL-2.0) is not kept here: it is downloaded (packed.py).
+Changed here: recovery.py makes one recovery file (par2 -n1) instead of several. Keep this when refreshing.
 To refresh: copy the files again from a newer SmartPack commit and rebuild tensorpack.exe.

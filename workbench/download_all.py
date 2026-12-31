@@ -7,9 +7,8 @@ that fails does not stop the rest, so the same command can be run again until no
 import shutil
 
 from . import addons, agents, apps, catalog, install
-from .common import CACHE, ROOT, Problem, say
+from .common import CACHE, MAX_MODEL_GB, ROOT, Problem, say
 
-MAX_MODEL_GB = 100          # by default the very large text models are left out
 PROGRAMS_BYTES = 30e9       # a rough allowance: the programs with web pages bring several GB of Python packages each
 ADDON = ROOT / "ModelScanner" / "triggerscan" / "addon.toml"
 
