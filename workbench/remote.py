@@ -32,6 +32,25 @@ SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10"]
 CLAIM_SECONDS = 2 * 3600                 # renewed every third of it while the session lives
 
 
+_FOLDERS = {}       # {machine: where the workbench is on it}, asked once
+
+
+def folder(where):
+    """The workbench's folder on the machine: in the home folder, or under Muster's root folder there when that computer's
+    store-mode is require. Stops if Muster names a root that is not there now (its drive is not mounted)."""
+    if where not in _FOLDERS:
+        code, out = ssh(where, "~/muster/muster store --json 2>/dev/null")
+        try:
+            said = json.loads(out) if not code else {}
+        except ValueError:      # no Muster there, or one without this command
+            said = {}
+        said = said if isinstance(said, dict) else {}
+        if said.get("store") and said.get("available") is False:
+            raise Problem(f"{where}: the folder Muster names for programs' files, {said['store']}, is not there. Is that drive mounted?")
+        _FOLDERS[where] = f"{said['store']}/{FOLDER}" if said.get("store") and said.get("mode") == "require" else FOLDER
+    return _FOLDERS[where]
+
+
 # ---------------------------------------------------------------- the session on disk
 def sessions():
     """{computer: session} of the open sessions. (A file written when only one session was possible is read as one.)"""
@@ -103,12 +122,13 @@ def package():
 def deploy(where):
     """Copy the code to the machine unless it already has exactly this. Returns True if something was copied."""
     data, digest = package()
-    code, have = ssh(where, f"cat ~/{FOLDER}/.deployed 2>/dev/null")
+    there = folder(where)       # from the home folder, unless it is a full path
+    code, have = ssh(where, f"cat {there}/.deployed 2>/dev/null")
     if code == 0 and have.strip() == digest:
         _place_storage(where)
         return False
     say("Copying the workbench to the machine ...")
-    code, out = ssh(where, f"mkdir -p ~/{FOLDER} && tar -xf - -C ~/{FOLDER} && echo {digest} > ~/{FOLDER}/.deployed", stdin=data)
+    code, out = ssh(where, f"mkdir -p {there} && tar -xf - -C {there} && echo {digest} > {there}/.deployed", stdin=data)
     if code:
         raise Problem(f"could not copy the workbench to {where}: {out.strip() or 'ssh failed'}")
     _place_storage(where)
@@ -153,7 +173,7 @@ def send_model(cat, where, name, own_model=False):
         if not local.is_file():
             continue
         try:
-            sync.send(where, local, f"{FOLDER}/cache/models/{entry['sha256']}", local.name, entry["sha256"], ssh, sync.stream)
+            sync.send(where, local, f"{folder(where)}/cache/models/{entry['sha256']}", local.name, entry["sha256"], ssh, sync.stream)
         except Problem as problem:
             say(f"{problem} It will be downloaded over there instead.")
 
@@ -172,7 +192,7 @@ def run_there(where, args, timeout=None):
     quoted = " ".join("'" + a.replace("'", "'\\''") + "'" for a in args)
     # Vulkan: the programs are downloaded ready-made (no compiling), and the choice of card (plan.py, engines.py) names
     # Vulkan devices. WORKBENCH_BACKEND=cuda on the machine's own command line still overrides it.
-    code, out = ssh(where, f"cd ~/{FOLDER} && WORKBENCH_BACKEND=${{WORKBENCH_BACKEND:-vulkan}} ./workbench.sh {quoted} --json",
+    code, out = ssh(where, f"cd {folder(where)} && WORKBENCH_BACKEND=${{WORKBENCH_BACKEND:-vulkan}} ./workbench.sh {quoted} --json",
                     timeout=timeout, show_progress=True)
     try:
         data = json.loads(out)
@@ -317,6 +337,8 @@ def start(cat, names, node=None, ttl=CLAIM_SECONDS, keep_free=1.5, model_file=No
     ranked = [o for o in cluster.options(cat, jobs, found, bench.load(), pins) if not o["local"]]
     if node:
         ranked = [o for o in ranked if o["node"] == node]
+        if ranked and ranked[0].get("blocked"):
+            raise Problem(f"{node} is not used: {ranked[0]['blocked']}")
         if not ranked:
             raise Problem(f"{node} is not a machine with a usable graphics card (see: workbench where {' '.join(jobs)}).")
     chosen, question = cluster.choose(ranked, jobs)
@@ -361,9 +383,9 @@ def start(cat, names, node=None, ttl=CLAIM_SECONDS, keep_free=1.5, model_file=No
 def _own_args(where, model_file, lora_dir, extra):
     own = []   # your own files, copied once (kept there by hash), then named by their place over there
     if model_file:
-        own += ["--model-file", sync.model_file(where, Path(model_file).expanduser().resolve(), ssh)]
+        own += ["--model-file", sync.model_file(where, Path(model_file).expanduser().resolve(), ssh, base=folder(where))]
     if lora_dir:
-        own += ["--lora-dir", sync.lora_folder(where, Path(lora_dir).expanduser().resolve(), ssh)[0]]
+        own += ["--lora-dir", sync.lora_folder(where, Path(lora_dir).expanduser().resolve(), ssh, base=folder(where))[0]]
     if extra:
         own += [f"--extra={extra}"]
     return own

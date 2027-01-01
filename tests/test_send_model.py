@@ -26,7 +26,7 @@ class SendModel(unittest.TestCase):
         self.cat = {"models": {"m": {"kind": "image", "files": {"model": "a", "vae": "b"}}},
                     "files": {f"image/{k}": {"path": f"x/{k}.gguf", "sha256": hashlib.sha256(k.encode()).hexdigest(), "kind": "image"}
                               for k in ("a", "b")}}
-        for p in [mock.patch.object(catalog, "CACHE", self.dir), mock.patch.object(sync, "HASHES", self.dir / "hashes.json"),
+        for p in [mock.patch.dict(remote._FOLDERS, clear=True), mock.patch.object(catalog, "CACHE", self.dir), mock.patch.object(sync, "HASHES", self.dir / "hashes.json"),
                   mock.patch.object(sync, "stream", self.there.copy), mock.patch.object(remote, "ssh", self.there.ssh),
                   mock.patch.object(remote, "say", self.said.append), mock.patch.object(sync, "say", self.said.append)]:
             p.start()

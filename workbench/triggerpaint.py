@@ -26,8 +26,8 @@ def server(node, checkpoint, lora_dir):
     if any(s["kind"] == "image" for s in remote.run_there(where, ["status"])["running"]):
         raise Problem(f"{node} already has an image server running.")
     remote.prepare(cat, where, {"model": MODEL}, {"image": MODEL}, str(checkpoint))
-    own = ["--model-file", sync.model_file(where, Path(checkpoint).resolve(), remote.ssh),
-           "--lora-dir", sync.lora_folder(where, lora_dir, remote.ssh)[0]]
+    own = ["--model-file", sync.model_file(where, Path(checkpoint).resolve(), remote.ssh, base=remote.folder(where)),
+           "--lora-dir", sync.lora_folder(where, lora_dir, remote.ssh, base=remote.folder(where))[0]]
     session = {"node": node, "jobs": ["image"], "ttl_s": triggerfarm.TTL, "claimed_at": int(time.time()), "woke": False,
                "servers": [], "tunnels": [], "keepalive": None, "target": where, "made_by": "triggers"}
     with LOCK:

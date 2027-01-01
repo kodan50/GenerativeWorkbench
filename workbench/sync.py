@@ -11,8 +11,9 @@ from pathlib import Path
 from .common import CACHE, Problem, say
 
 HASHES = CACHE / "file-hashes.json"          # (path, size, modified) -> sha256, so a big file is read once
-MODELS_THERE = "GenerativeWorkbench/cache/user-models"
-LORAS_THERE = "GenerativeWorkbench/cache/user-loras"
+BASE = "GenerativeWorkbench"            # the workbench on the machine, from its home folder (or a full path: remote.folder)
+MODELS_THERE = "cache/user-models"
+LORAS_THERE = "cache/user-loras"
 LORA_TYPES = (".safetensors", ".ckpt", ".pt", ".gguf")
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10"]
 BLOCK = 1024 * 1024
@@ -44,6 +45,11 @@ def sha256(path):
     return known[key]
 
 
+def _at(path):
+    """A path as the other machine's shell is given it: from the home folder, or as it is when it is a full path."""
+    return quote(path) if path.startswith("/") else f"~/{quote(path)}"
+
+
 def _there(ssh, where, command):
     code, out = ssh(where, command)
     return code, out.strip()
@@ -57,14 +63,14 @@ def send(where, local, folder_there, name, digest, ssh, copy):
     if code == 0 and out == digest:
         return False
     say(f"Sending {name} ({Path(local).stat().st_size / 2**30:.1f} GB) ...")
-    code, out = _there(ssh, where, f"mkdir -p ~/{quote(folder_there)}")
+    code, out = _there(ssh, where, f"mkdir -p {_at(folder_there)}")
     if code:
         raise Problem(f"could not make the folder on {where}: {out}")
     copy(local, where, f"{folder_there}/{name}.part")
     part = quote(remote + ".part")
     code, out = _there(ssh, where, f"cd ~ && sha256sum {part} | cut -d' ' -f1")
     if code or out != digest:
-        _there(ssh, where, f"rm -f ~/{part}")
+        _there(ssh, where, f"rm -f {_at(remote + '.part')}")
         raise Problem(f"{name} arrived damaged on {where} (it was not kept). Try again.")
     _there(ssh, where, f"cd ~ && mv -f {part} {quote(remote)}")
     return True
@@ -98,21 +104,27 @@ def stream(local, where, remote):
     say(f"Sending {name}: 100% ({total / 2**30:.1f} of {total / 2**30:.1f} GB)")
 
 
-def model_file(where, local, ssh, copy=stream):
+def model_file(where, local, ssh, copy=stream, base=BASE):
     """A checkpoint. Returns its absolute path on the machine."""
     local = Path(local)
     digest = sha256(local)
-    folder = f"{MODELS_THERE}/{digest}"
+    folder = f"{base}/{MODELS_THERE}/{digest}"
     send(where, local, folder, local.name, digest, ssh, copy)
+    return f"{_full(ssh, where, folder)}/{local.name}"
+
+
+def _full(ssh, where, folder):
+    """The absolute path on the machine of a folder given from its home folder."""
+    if folder.startswith("/"):
+        return folder
     code, home = _there(ssh, where, "echo $HOME")
-    return f"{home}/{folder}/{local.name}"
+    return f"{home}/{folder}"
 
 
-def lora_folder(where, local, ssh, copy=stream):
+def lora_folder(where, local, ssh, copy=stream, base=BASE):
     """Every LoRA file directly in the folder, by name. Returns the folder's absolute path on the machine and how many were sent."""
-    local, sent = Path(local), 0
-    _there(ssh, where, f"mkdir -p ~/{quote(LORAS_THERE)}")   # even with nothing to send: the server is given this folder
+    local, sent, folder = Path(local), 0, f"{base}/{LORAS_THERE}"
+    _there(ssh, where, f"mkdir -p {_at(folder)}")   # even with nothing to send: the server is given this folder
     for path in sorted(p for p in local.iterdir() if p.is_file() and p.suffix.lower() in LORA_TYPES):
-        sent += send(where, path, LORAS_THERE, path.name, sha256(path), ssh, copy)
-    code, home = _there(ssh, where, "echo $HOME")
-    return f"{home}/{LORAS_THERE}", sent
+        sent += send(where, path, folder, path.name, sha256(path), ssh, copy)
+    return _full(ssh, where, folder), sent

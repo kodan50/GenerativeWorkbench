@@ -32,8 +32,9 @@ class Server(unittest.TestCase):
         with mock.patch.object(remote, "target", lambda n: "u@h"), mock.patch.multiple(remote, sessions=lambda: {}, run_there=calls,
                                  prepare=mock.DEFAULT, _save=mock.DEFAULT, stop=mock.DEFAULT,
                                  open_tunnel=lambda *a, **k: tunnel, _local_port=lambda *a: 8191) as mocks, \
-                mock.patch.object(triggerpaint.sync, "model_file", lambda *a: "/m"), \
-                mock.patch.object(triggerpaint.sync, "lora_folder", lambda *a: ("/l", 1)):
+                mock.patch.object(triggerpaint.remote, "folder", lambda where: "GenerativeWorkbench"), \
+                mock.patch.object(triggerpaint.sync, "model_file", lambda *a, **k: "/m"), \
+                mock.patch.object(triggerpaint.sync, "lora_folder", lambda *a, **k: ("/l", 1)):
             with triggerpaint.server("free", "a", "b") as url:
                 self.assertEqual(url, "http://127.0.0.1:8191")
         mocks["stop"].assert_called_once_with(node="free", quiet=True)

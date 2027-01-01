@@ -106,7 +106,7 @@ def on(cat, node, args, remote, cluster, sync):
                 there += [flag, str(value)]
         there += [f"--try={extra}" for extra in args.tries]
         if args.model_file:
-            there += ["--model-file", sync.model_file(where, Path(args.model_file).expanduser().resolve(), remote.ssh)]
+            there += ["--model-file", sync.model_file(where, Path(args.model_file).expanduser().resolve(), remote.ssh, base=remote.folder(where))]
         return remote.run_there(where, there, timeout=7200)
     finally:
         cluster.call("release", node, allow_failure=True)

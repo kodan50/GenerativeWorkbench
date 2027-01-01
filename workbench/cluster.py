@@ -73,7 +73,9 @@ def cards_of(profile):
         for f in flags:
             if f.get("gpu") is not None and int(f["gpu"]) != position:     # a flag with no card number covers the whole machine
                 continue
-            if f.get("for"):
+            if f.get("for") and "storage" in f["for"]:     # nothing can be put there: the whole computer, for the workbench
+                whole = True
+            elif f.get("for"):
                 kinds |= {str(k) for k in f["for"]}
             else:
                 whole = True
@@ -105,10 +107,48 @@ def here():
             "cards": health.cards()}
 
 
+BY = "workbench"        # the name the workbench puts on its flags (one word: the Windows shim passes nothing else on)
+
+
+def _storage_flags(profile):
+    return [f for f in profile.get("flags") or [] if "storage" in (f.get("for") or [])]
+
+
+def check_storage(profiles):
+    """Flag a computer whose Muster root folder is not there, so that no program puts files on it, and clear our own flag once
+    the folder is back (that is cheap to check; flags of others stay until they are cleared)."""
+    for p in profiles:
+        if not p.get("online") or p.get("store_ok") is None:
+            continue
+        try:
+            if p["store_ok"] is False and not _storage_flags(p):
+                answer = call("flag", p["name"], "--for", "storage", "--by", BY, "--reason", "storage-not-available", allow_failure=True)
+                if answer.get("ok"):
+                    p.setdefault("flags", []).append({"id": answer["id"], "gpu": None, "for": ["storage"], "by": BY, "reason": "storage-not-available"})
+            elif p["store_ok"]:
+                for flag in [f for f in _storage_flags(p) if f.get("by") == BY]:
+                    if call("unflag", p["name"], flag["id"], "--by", BY, allow_failure=True).get("ok"):
+                        p["flags"].remove(flag)
+        except Problem:
+            pass        # the next look tries again
+
+
+def _blocked(profile):
+    """Why no files can be put on this computer, or None."""
+    if profile.get("store") and profile.get("store_ok") is False:
+        return f"its folder for programs' files, {profile['store']}, is not there (is the drive mounted?)"
+    found = _storage_flags(profile)
+    return f"it is flagged for storage by {found[0].get('by')}: {found[0].get('reason')} (muster flags {profile['name']})" if found else None
+
+
 def remote(profile):
-    return {"node": profile["name"], "local": False, "online": bool(profile.get("online")), "ram_mb": profile.get("ram_mb") or 0,
+    blocked = _blocked(profile)
+    cards = cards_of(profile)
+    if blocked:
+        cards = [{**c, "flagged": True} for c in cards]
+    return {"blocked": blocked, "node": profile["name"], "local": False, "online": bool(profile.get("online")), "ram_mb": profile.get("ram_mb") or 0,
             "prio": profile.get("prio", 0), "wake": profile.get("wol") != "no", "cached": bool(profile.get("cached")),
-            "cards": cards_of(profile)}
+            "cards": cards}
 
 
 def machines(skip=()):
@@ -121,6 +161,7 @@ def machines(skip=()):
         if fleet.load():             # a restarted computer gets its card back before the choice is made
             fleet.review({p["name"] for p in profiles if p.get("online")})
             profiles = call("profile", *names, timeout=300)["nodes"]
+        check_storage(profiles)
     except Problem as problem:
         return found, f"{problem} Only this computer was considered."
     claims = {}

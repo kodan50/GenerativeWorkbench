@@ -14,14 +14,24 @@ CACHED = ("cache/models", "cache/user-models", "cache/user-loras")
 
 
 def wanted():
-    """The folder Muster names for this computer, or None."""
+    """Where this computer's big folders belong, inside the root folder Muster names for it, or None to leave them."""
     if system.PLATFORM != "linux" or not cluster.muster_command():
         return None
     try:
-        given = cluster.call("store", timeout=30).get("store")
+        said = cluster.call("store", timeout=30)
     except Problem:     # an older Muster has no such command
         return None
-    return Path(given) if given else None
+    if not said.get("store"):
+        return None
+    root = Path(said["store"])
+    if said.get("available") is False:
+        raise Problem(f"the folder Muster names for programs' files, {root}, is not there. Is that drive mounted?")
+    if ROOT.resolve().is_relative_to(root.resolve()):
+        return None     # everything is already under it
+    if said.get("mode") == "require":
+        raise Problem(f"Muster requires programs on this computer to keep their files in {root}, and the workbench is in {ROOT}. "
+                      f"Install it inside that folder (from another computer: workbench remote start does), or: muster store NODE {root} --prefer")
+    return root / "GenerativeWorkbench"
 
 
 def folders(cat):

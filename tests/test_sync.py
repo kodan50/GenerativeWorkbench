@@ -17,6 +17,8 @@ class There:
         self.files, self.sent, self.corrupt, self.made = {}, [], False, []
 
     def ssh(self, where, command):
+        if command.startswith("~/muster/muster store"):
+            return 2, ""           # no root folder there
         if command == "echo $HOME":
             return 0, "/home/u\n"
         if command.startswith("mkdir"):

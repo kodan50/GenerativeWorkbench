@@ -58,7 +58,7 @@ def send_files(where, files):
     for entry in files:
         local = addons.folder("triggerscan") / "files" / entry["to"]
         if local.is_file():
-            sync.send(where, local, f"{remote.FOLDER}/cache/models/{entry['sha256']}", local.name,
+            sync.send(where, local, f"{remote.folder(where)}/cache/models/{entry['sha256']}", local.name,
                       entry["sha256"], remote.ssh, sync.stream)
 
 
@@ -70,14 +70,14 @@ def set_up(name, files, groups):
     send_files(where, files)
     say(f"  {name}: setting up the scan ...")
     remote.run_there(where, ["addon", "add", DESCRIPTION, "--yes", *[x for g in groups for x in ("--with", g)]])
-    code, out = remote.ssh(where, f"cd ~/{remote.FOLDER} && {PYTHON} {WORKER} --cards")
+    code, out = remote.ssh(where, f"cd {remote.folder(where)} && {PYTHON} {WORKER} --cards")
     if code:
         raise Problem(f"{name} could not list its graphics cards.")
     cards = card_names(json.loads(out.strip().splitlines()[-1])["cards"])
     if not cards:
         raise Problem(f"{name} has no graphics card that can do this.")
     return [{"name": name, "command": [*remote.SSH, where,
-                                       f"cd ~/{remote.FOLDER} && VK_DEVICE_NAME={sync.quote(card)} {PYTHON} -u {WORKER}"]}
+                                       f"cd {remote.folder(where)} && VK_DEVICE_NAME={sync.quote(card)} {PYTHON} -u {WORKER}"]}
             for card in cards]
 
 
