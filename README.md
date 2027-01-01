@@ -164,6 +164,13 @@ SmartPack comes with the workbench (`smartpack/`). On its first run the workbenc
 builds SmartPack's packer (needs g++). `workbench compress --setup` does this again. A SmartPack of your own
 goes first: `WORKBENCH_SMARTPACK`, or one built in a `SmartPack` folder beside this one.
 
+## Keeping models on another drive (Linux)
+
+Run `muster store NODE /path/on/that/drive/GenerativeWorkbench` (the computer needs the same Muster: `muster sync --code`). The next
+install or remote start there (or `workbench storage --on NODE`, which also shows where things are) moves the download cache, the copied
+models and LoRAs, and the programs' model folders to it, and leaves a link where each one was. Nothing moves while a server is running.
+If the drive is not mounted you get an error, and nothing is written to the system drive instead. Taking `store=` away moves nothing back.
+
 ## What is where
 
 | Path | What it is |

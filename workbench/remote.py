@@ -105,12 +105,20 @@ def deploy(where):
     data, digest = package()
     code, have = ssh(where, f"cat ~/{FOLDER}/.deployed 2>/dev/null")
     if code == 0 and have.strip() == digest:
+        _place_storage(where)
         return False
     say("Copying the workbench to the machine ...")
     code, out = ssh(where, f"mkdir -p ~/{FOLDER} && tar -xf - -C ~/{FOLDER} && echo {digest} > ~/{FOLDER}/.deployed", stdin=data)
     if code:
         raise Problem(f"could not copy the workbench to {where}: {out.strip() or 'ssh failed'}")
+    _place_storage(where)
     return True
+
+
+def _place_storage(where):
+    """Before any model is copied there: let the machine move its model folders where its Muster line says (storage.py)."""
+    if ssh(where, "grep -qs ' store=' ~/muster/nodes.conf")[0] == 0:
+        run_there(where, ["storage"])
 
 
 # The same test as system_linux.missing_requirements, run over there.

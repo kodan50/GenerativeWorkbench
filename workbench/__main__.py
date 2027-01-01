@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import addons, agents, apps, bench, catalog, cluster, computers, errors, health, install, menu, modelfile, plan, pool, ram, remote, servers, sessions, system, triggers, update, watch, sync, tune, packed, download_all
+from . import addons, agents, apps, bench, catalog, cluster, computers, errors, health, install, menu, modelfile, plan, pool, ram, remote, servers, sessions, system, triggers, update, watch, sync, tune, packed, download_all, storage
 from .common import Problem, say
 
 
@@ -16,6 +16,8 @@ def parser():
     sub = top.add_subparsers(dest="command")
     add = lambda name, text: sub.add_parser(name, help=text, parents=[common])
     add("list", "what can be installed, and what is")
+    p = add("storage", "move models to the folder Muster names for a computer (muster store; Linux), and show where they are")
+    p.add_argument("--on", metavar="NODE", help="another computer that Muster knows, instead of this one")
     add("errors", "the error codes a program can get (with --json: for programs)")
     p = add("update", "bring this copy of the program up to date from its git repository (models and pictures are never touched)")
     p.add_argument("--check", action="store_true", help="only look: say whether a newer version exists, change nothing")
@@ -231,6 +233,15 @@ def run(args):
     cat = catalog.load()
     if getattr(args, "model_file", None):   # before anything is claimed, copied or started
         modelfile.check(args.model_file)
+    if args.command == "storage":
+        if args.on:
+            where = remote.target(args.on)
+            remote.deploy(where)
+            found = remote.run_there(where, ["storage"])
+            moved, places = found["moved"], list(found["folders"].items())
+        else:
+            moved, places = storage.apply(cat), storage.where(cat)
+        return {"moved": moved, "folders": dict(places)}, "\n".join(f"{name:24} {at}" for name, at in places) or "Nothing downloaded yet."
     if args.command == "errors":
         return {"codes": errors.CODES}, errors.table()
     if args.command == "list":

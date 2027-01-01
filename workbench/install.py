@@ -222,13 +222,15 @@ def install(cat, name, own_model=False):
     missing = system.missing_requirements()
     if missing:
         raise Problem("missing: " + "; ".join(what for what, _ in missing) + ". Use 'Check setup' in the menu.")
+    from . import packed, storage   # they import this module
     CACHE.mkdir(exist_ok=True)
+    storage.apply(cat)
     need = catalog.to_download(cat, name, own_model)
-    free = shutil.disk_usage(CACHE).free
+    held = CACHE / "models"     # may be on another drive (storage.py)
+    free = shutil.disk_usage(held if held.is_dir() else CACHE).free
     if need > free:
         raise Problem(f"not enough disk space: {need / 1e9:.1f} GB needed, {free / 1e9:.1f} GB free.")
     install_program(cat, catalog.model(cat, name)["kind"])
-    from . import packed   # it imports this module
     for entry in wanted.values():
         packed.recall(cat, entry)   # does nothing unless it was compressed
         url = f"https://huggingface.co/{entry['repo']}/resolve/{entry['revision']}/{entry['path']}"
@@ -272,4 +274,4 @@ def uninstall(cat):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(source, dest)
     for p in doomed:   # rmtree removes a junction or link itself, not what it points to
-        shutil.rmtree(p) if p.is_dir() else p.unlink()
+        shutil.rmtree(p) if p.is_dir() and not p.is_symlink() else p.unlink()    # moved to another drive: kept there
